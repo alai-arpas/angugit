@@ -2,6 +2,8 @@
 
 This repository contains resources (code snapshots, extra files & slides) for my [Angular - The Complete Guide](https://acad.link/angular) online course.
 
+Repository sorgente (branch `main`): [angular-complete-guide-course-resources](https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main).
+
 ## How To Use
 
 This repository contains the course slides and top-level [code-snapshots](/code-snapshots/) and [attachments](/attachments/) folders.
