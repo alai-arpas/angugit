@@ -67,7 +67,16 @@ export function normalizeRequestPath(rawPath: string): string | null {
   return segments.join('/');
 }
 
-export function resolveSafeRepoPath(repoRoot: string, rawPath: string): ConfinementResult {
+export interface PathPolicySuccess {
+  ok: true;
+  normalizedRelativePath: string;
+  matchedRoot: (typeof ALLOWED_ROOT_DIRS)[number];
+  extension: string;
+}
+
+export type PathPolicyResult = PathPolicySuccess | ConfinementError;
+
+export function validateSafePathPolicy(rawPath: string): PathPolicyResult {
   const normalized = normalizeRequestPath(rawPath);
   if (!normalized) {
     return {
@@ -96,6 +105,22 @@ export function resolveSafeRepoPath(repoRoot: string, rawPath: string): Confinem
       message: `Estensione non consentita: ${ext || '(nessuna)'}.`,
     };
   }
+
+  return {
+    ok: true,
+    normalizedRelativePath: normalized,
+    matchedRoot,
+    extension: ext,
+  };
+}
+
+export function resolveSafeRepoPath(repoRoot: string, rawPath: string): ConfinementResult {
+  const policy = validateSafePathPolicy(rawPath);
+  if (!policy.ok) {
+    return policy;
+  }
+
+  const { normalizedRelativePath: normalized, matchedRoot, extension: ext } = policy;
 
   const realRepoRoot = fs.realpathSync(repoRoot);
   const allowedDirCandidate = path.resolve(realRepoRoot, matchedRoot);

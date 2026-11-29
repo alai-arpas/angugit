@@ -42,7 +42,17 @@ import { formatBytes } from '../domain/catalog.model';
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
-            @if (viewer.activeFile()) {
+            @if (viewer.activeFile(); as file) {
+              @if (file.githubUrl && file.githubUrl.startsWith('https://github.com/')) {
+                <a
+                  [href]="file.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  Apri su GitHub ↗
+                </a>
+              }
               <button
                 type="button"
                 (click)="viewer.copyContent()"

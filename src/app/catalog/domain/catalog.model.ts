@@ -55,6 +55,7 @@ export interface SourceFileContent {
   sizeBytes: number;
   lineCount: number;
   content: string;
+  githubUrl?: string;
 }
 
 export interface CatalogFilterCriteria {

@@ -6,7 +6,7 @@ export class CatalogController {
   constructor(@Inject(CatalogService) private readonly catalogService: CatalogService) {}
 
   @Get()
-  getCatalog(): CatalogResponseDto {
+  async getCatalog(): Promise<CatalogResponseDto> {
     return this.catalogService.getCatalog();
   }
 }

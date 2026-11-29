@@ -1,6 +1,10 @@
-import { Injectable } from '@nestjs/common';
-import * as fs from 'node:fs';
+import { Inject, Injectable } from '@nestjs/common';
 import * as path from 'node:path';
+import {
+  GithubCourseSourceService,
+  GitHubTreeItem,
+  UPSTREAM_REPO_URL,
+} from '../github/github-course-source.service';
 import { ALLOWED_EXTENSIONS } from '../security/file-confinement.guard';
 import { CourseTrack, SECTION_DIDACTIC_METADATA } from './catalog.metadata';
 
@@ -48,6 +52,7 @@ export interface CatalogResponseDto {
 
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.angular', '.git', 'out-tsc', 'coverage']);
 const SKIP_FILES = new Set(['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']);
+const CATALOG_CACHE_TTL_MS = 60 * 60 * 1000;
 
 export function selectFinalSnapshotName(
   snapshotNames: string[],
@@ -71,65 +76,136 @@ export function selectFinalSnapshotName(
   return [...snapshotNames].sort()[snapshotNames.length - 1];
 }
 
+interface MutableFolder {
+  name: string;
+  relativePath: string;
+  folders: Map<string, MutableFolder>;
+  files: RepoFileEntry[];
+}
+
 @Injectable()
 export class CatalogService {
-  private readonly repoRoot = process.cwd();
-  private cachedCatalog: CatalogResponseDto | null = null;
+  private cachedCatalog: { data: CatalogResponseDto; expiresAt: number } | null = null;
 
-  getCatalog(): CatalogResponseDto {
-    if (this.cachedCatalog) {
-      return this.cachedCatalog;
+  constructor(
+    @Inject(GithubCourseSourceService)
+    private readonly githubSource: GithubCourseSourceService
+  ) {}
+
+  async getCatalog(): Promise<CatalogResponseDto> {
+    if (this.cachedCatalog && this.cachedCatalog.expiresAt > Date.now()) {
+      return this.cachedCatalog.data;
     }
 
-    const snapshotsBase = path.join(this.repoRoot, 'code-snapshots');
-    const attachmentsBase = path.join(this.repoRoot, 'attachments');
+    const treeItems = await this.githubSource.fetchRepositoryTree();
+    const catalog = this.buildCatalogFromTree(treeItems);
+    this.cachedCatalog = {
+      data: catalog,
+      expiresAt: Date.now() + CATALOG_CACHE_TTL_MS,
+    };
+    return catalog;
+  }
 
-    if (!fs.existsSync(snapshotsBase)) {
-      return {
-        courseTitle: 'Angular - The Complete Guide',
-        repositoryUrl: 'https://github.com/alai-arpas/angular-complete-guide-course-resources',
-        totalSections: 0,
-        totalFilesInFinalSnapshots: 0,
-        sections: [],
-      };
+  private buildCatalogFromTree(treeItems: readonly GitHubTreeItem[]): CatalogResponseDto {
+    const snapshotsBySection = new Map<string, Set<string>>();
+    const attachmentsBySection = new Map<string, Set<string>>();
+    const blobsBySnapshot = new Map<string, Array<{ relativePath: string; sizeBytes: number }>>();
+
+    for (const item of treeItems) {
+      if (!item.path) continue;
+
+      if (item.path.startsWith('attachments/')) {
+        const parts = item.path.split('/');
+        if (parts.length >= 3 && !parts[1].startsWith('.') && !parts[2].startsWith('.')) {
+          const sectionId = parts[1];
+          const topAttachment = parts[2];
+          let set = attachmentsBySection.get(sectionId);
+          if (!set) {
+            set = new Set<string>();
+            attachmentsBySection.set(sectionId, set);
+          }
+          set.add(topAttachment);
+        }
+        continue;
+      }
+
+      if (!item.path.startsWith('code-snapshots/')) {
+        continue;
+      }
+
+      const parts = item.path.split('/');
+      if (parts.length < 3) continue;
+
+      const sectionId = parts[1];
+      const snapshotName = parts[2];
+      if (!sectionId || sectionId.startsWith('.') || !snapshotName || snapshotName.startsWith('.')) {
+        continue;
+      }
+
+      let snapSet = snapshotsBySection.get(sectionId);
+      if (!snapSet) {
+        snapSet = new Set<string>();
+        snapshotsBySection.set(sectionId, snapSet);
+      }
+      snapSet.add(snapshotName);
+
+      if (item.type === 'blob' && parts.length >= 4) {
+        const relativeParts = parts.slice(3);
+        const fileName = relativeParts[relativeParts.length - 1];
+        if (
+          relativeParts.some((seg) => seg.startsWith('.') || SKIP_DIRS.has(seg)) ||
+          SKIP_FILES.has(fileName) ||
+          fileName.endsWith('.spec.ts')
+        ) {
+          continue;
+        }
+        const ext = path.extname(fileName).toLowerCase();
+        if (!ALLOWED_EXTENSIONS.has(ext)) {
+          continue;
+        }
+
+        const key = `${sectionId}/${snapshotName}`;
+        let list = blobsBySnapshot.get(key);
+        if (!list) {
+          list = [];
+          blobsBySnapshot.set(key, list);
+        }
+        list.push({
+          relativePath: relativeParts.join('/'),
+          sizeBytes: typeof item.size === 'number' ? item.size : 0,
+        });
+      }
     }
 
-    const sectionDirs = fs
-      .readdirSync(snapshotsBase, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
-      .map((entry) => entry.name)
-      .sort();
-
+    const sectionIds = [...snapshotsBySection.keys()].sort();
     const sections: CourseSectionDto[] = [];
     let totalFilesInFinalSnapshots = 0;
 
-    for (const sectionId of sectionDirs) {
-      const sectionPath = path.join(snapshotsBase, sectionId);
-      const snapshotDirs = fs
-        .readdirSync(sectionPath, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
-        .map((entry) => entry.name)
-        .sort();
-
+    for (const sectionId of sectionIds) {
+      const snapshotDirs = [...(snapshotsBySection.get(sectionId) ?? [])].sort();
       const meta = SECTION_DIDACTIC_METADATA[sectionId];
       const finalSnapshotName = selectFinalSnapshotName(snapshotDirs, meta?.preferredFinalSnapshot);
       if (!finalSnapshotName) continue;
 
-      const finalSnapshotAbs = path.join(sectionPath, finalSnapshotName);
       const finalSnapshotRel = `code-snapshots/${sectionId}/${finalSnapshotName}`;
+      const snapshotBlobs = blobsBySnapshot.get(`${sectionId}/${finalSnapshotName}`) ?? [];
 
-      const flatFiles: RepoFileEntry[] = [];
-      const tree = this.buildTree(finalSnapshotAbs, finalSnapshotRel, '', flatFiles);
+      const flatFiles: RepoFileEntry[] = snapshotBlobs.map((blob) => {
+        const fileName = path.posix.basename(blob.relativePath);
+        return {
+          name: fileName,
+          repoPath: `${finalSnapshotRel}/${blob.relativePath}`,
+          relativeToSnapshot: blob.relativePath,
+          extension: path.extname(fileName).toLowerCase(),
+          sizeBytes: blob.sizeBytes,
+          kind: 'file',
+        };
+      });
+
+      const fileTree = this.buildFolderTree(flatFiles);
       totalFilesInFinalSnapshots += flatFiles.length;
 
-      const attachmentsDir = path.join(attachmentsBase, sectionId);
-      let attachmentsCount = 0;
-      if (fs.existsSync(attachmentsDir)) {
-        attachmentsCount = fs
-          .readdirSync(attachmentsDir)
-          .filter((name) => !name.startsWith('.')).length;
-      }
-
+      const attachmentsCount = attachmentsBySection.get(sectionId)?.size ?? 0;
       const highlightedFiles = this.pickHighlightedFiles(flatFiles);
       const fallbackOrder = Number.parseInt(sectionId.slice(0, 2), 10) || 99;
 
@@ -148,151 +224,93 @@ export class CatalogService {
         attachmentsCount,
         fileCount: flatFiles.length,
         highlightedFiles,
-        fileTree: tree,
+        fileTree,
       });
     }
 
     sections.sort((a, b) => a.order - b.order);
 
-    this.cachedCatalog = {
+    return {
       courseTitle: 'Angular - The Complete Guide',
-      repositoryUrl: 'https://github.com/alai-arpas/angular-complete-guide-course-resources',
+      repositoryUrl: UPSTREAM_REPO_URL,
       totalSections: sections.length,
       totalFilesInFinalSnapshots,
       sections,
     };
-
-    return this.cachedCatalog;
   }
 
-  private buildTree(
-    dirAbs: string,
-    snapshotRel: string,
-    relPrefix: string,
-    flatCollector: RepoFileEntry[]
-  ): RepoFolderNode[] {
-    const entries = fs.readdirSync(dirAbs, { withFileTypes: true });
-    const folders: RepoFolderNode[] = [];
-    const files: RepoFileEntry[] = [];
+  private buildFolderTree(files: readonly RepoFileEntry[]): RepoFolderNode[] {
+    const root: MutableFolder = {
+      name: '',
+      relativePath: '',
+      folders: new Map(),
+      files: [],
+    };
 
-    for (const entry of entries) {
-      if (entry.name.startsWith('.')) continue;
-
-      if (entry.isDirectory()) {
-        if (SKIP_DIRS.has(entry.name)) continue;
-        const nextPrefix = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
-        const subChildren = this.buildChildren(
-          path.join(dirAbs, entry.name),
-          snapshotRel,
-          nextPrefix,
-          flatCollector
-        );
-        if (subChildren.length > 0) {
-          folders.push({
-            name: entry.name,
-            relativePath: nextPrefix,
-            kind: 'folder',
-            children: subChildren,
-          });
+    for (const file of files) {
+      const segments = file.relativeToSnapshot.split('/');
+      let current = root;
+      for (let i = 0; i < segments.length - 1; i++) {
+        const folderName = segments[i];
+        let next = current.folders.get(folderName);
+        if (!next) {
+          next = {
+            name: folderName,
+            relativePath: current.relativePath
+              ? `${current.relativePath}/${folderName}`
+              : folderName,
+            folders: new Map(),
+            files: [],
+          };
+          current.folders.set(folderName, next);
         }
-      } else if (entry.isFile()) {
-        const fileEntry = this.toFileEntry(dirAbs, entry.name, snapshotRel, relPrefix);
-        if (fileEntry) {
-          files.push(fileEntry);
-          flatCollector.push(fileEntry);
-        }
+        current = next;
       }
+      current.files.push(file);
     }
 
-    folders.sort((a, b) => {
-      if (a.name === 'src') return -1;
-      if (b.name === 'src') return 1;
-      return a.name.localeCompare(b.name);
-    });
-    files.sort((a, b) => a.name.localeCompare(b.name));
+    const toChildren = (folder: MutableFolder): Array<RepoFolderNode | RepoFileEntry> => {
+      const childFolders = [...folder.folders.values()]
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((sub) => ({
+          name: sub.name,
+          relativePath: sub.relativePath,
+          kind: 'folder' as const,
+          children: toChildren(sub),
+        }))
+        .filter((sub) => sub.children.length > 0);
 
-    if (files.length > 0) {
-      folders.push({
+      const childFiles = [...folder.files].sort((a, b) => a.name.localeCompare(b.name));
+      return [...childFolders, ...childFiles];
+    };
+
+    const topFolders: RepoFolderNode[] = [...root.folders.values()]
+      .sort((a, b) => {
+        if (a.name === 'src') return -1;
+        if (b.name === 'src') return 1;
+        return a.name.localeCompare(b.name);
+      })
+      .map((sub) => ({
+        name: sub.name,
+        relativePath: sub.relativePath,
+        kind: 'folder' as const,
+        children: toChildren(sub),
+      }))
+      .filter((sub) => sub.children.length > 0);
+
+    if (root.files.length > 0) {
+      topFolders.push({
         name: 'Configurazione root',
         relativePath: '',
         kind: 'folder',
-        children: files,
+        children: [...root.files].sort((a, b) => a.name.localeCompare(b.name)),
       });
     }
 
-    return folders;
+    return topFolders;
   }
 
-  private buildChildren(
-    dirAbs: string,
-    snapshotRel: string,
-    relPrefix: string,
-    flatCollector: RepoFileEntry[]
-  ): Array<RepoFolderNode | RepoFileEntry> {
-    const entries = fs.readdirSync(dirAbs, { withFileTypes: true });
-    const folders: RepoFolderNode[] = [];
-    const files: RepoFileEntry[] = [];
-
-    for (const entry of entries) {
-      if (entry.name.startsWith('.')) continue;
-
-      if (entry.isDirectory()) {
-        if (SKIP_DIRS.has(entry.name)) continue;
-        const nextPrefix = `${relPrefix}/${entry.name}`;
-        const children = this.buildChildren(
-          path.join(dirAbs, entry.name),
-          snapshotRel,
-          nextPrefix,
-          flatCollector
-        );
-        if (children.length > 0) {
-          folders.push({
-            name: entry.name,
-            relativePath: nextPrefix,
-            kind: 'folder',
-            children,
-          });
-        }
-      } else if (entry.isFile()) {
-        const fileEntry = this.toFileEntry(dirAbs, entry.name, snapshotRel, relPrefix);
-        if (fileEntry) {
-          files.push(fileEntry);
-          flatCollector.push(fileEntry);
-        }
-      }
-    }
-
-    folders.sort((a, b) => a.name.localeCompare(b.name));
-    files.sort((a, b) => a.name.localeCompare(b.name));
-
-    return [...folders, ...files];
-  }
-
-  private toFileEntry(
-    dirAbs: string,
-    fileName: string,
-    snapshotRel: string,
-    relPrefix: string
-  ): RepoFileEntry | null {
-    if (SKIP_FILES.has(fileName) || fileName.endsWith('.spec.ts')) return null;
-    const ext = path.extname(fileName).toLowerCase();
-    if (!ALLOWED_EXTENSIONS.has(ext)) return null;
-
-    const absPath = path.join(dirAbs, fileName);
-    const stat = fs.statSync(absPath);
-    const relativeToSnapshot = relPrefix ? `${relPrefix}/${fileName}` : fileName;
-
-    return {
-      name: fileName,
-      repoPath: `${snapshotRel}/${relativeToSnapshot}`,
-      relativeToSnapshot,
-      extension: ext,
-      sizeBytes: stat.size,
-      kind: 'file',
-    };
-  }
-
-  private pickHighlightedFiles(files: RepoFileEntry[]): RepoFileEntry[] {
+  private pickHighlightedFiles(files: readonly RepoFileEntry[]): RepoFileEntry[] {
     const priorityScore = (f: RepoFileEntry): number => {
       const p = f.relativeToSnapshot;
       if (p.endsWith('main.ts')) return 100;
@@ -308,7 +326,11 @@ export class CatalogService {
 
     return [...files]
       .filter((f) => f.relativeToSnapshot.startsWith('src/'))
-      .sort((a, b) => priorityScore(b) - priorityScore(a) || a.relativeToSnapshot.localeCompare(b.relativeToSnapshot))
+      .sort(
+        (a, b) =>
+          priorityScore(b) - priorityScore(a) ||
+          a.relativeToSnapshot.localeCompare(b.relativeToSnapshot)
+      )
       .slice(0, 6);
   }
 }

@@ -4,6 +4,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { normalizeRequestPath, resolveSafeRepoPath } from './file-confinement.guard';
+import { buildSafeRawGitHubUrl } from '../github/github-course-source.service';
 
 function createTempRepo(): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ang-hub-guard-'));
@@ -105,4 +106,24 @@ test('blocks symlink escaping outside code-snapshots', () => {
     fs.rmSync(root, { recursive: true, force: true });
     fs.rmSync(outsideFile, { force: true });
   }
+});
+
+test('builds safe raw GitHub URL only for allowlisted code-snapshots paths', () => {
+  const okRes = buildSafeRawGitHubUrl('code-snapshots/02-essentials/36-localstorage/src/main.ts');
+  assert.equal(okRes.ok, true);
+  if (okRes.ok) {
+    assert.equal(
+      okRes.url,
+      'https://raw.githubusercontent.com/alai-arpas/angular-complete-guide-course-resources/main/code-snapshots/02-essentials/36-localstorage/src/main.ts'
+    );
+    assert.equal(
+      okRes.githubUrl,
+      'https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/main.ts'
+    );
+  }
+
+  assert.equal(buildSafeRawGitHubUrl('docs/study/02-essentials.md').ok, false);
+  assert.equal(buildSafeRawGitHubUrl('code-snapshots/../../package.json').ok, false);
+  assert.equal(buildSafeRawGitHubUrl('code-snapshots/02-essentials/.env').ok, false);
+  assert.equal(buildSafeRawGitHubUrl('code-snapshots/02-essentials/script.sh').ok, false);
 });
