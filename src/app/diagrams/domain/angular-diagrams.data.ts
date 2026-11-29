@@ -282,12 +282,12 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
           id: 'nestjs-backend',
           kicker: 'Backend BFF · DDD',
           label: 'Backend NestJS (DDD & Clean)',
-          summary: '3 Bounded Context, Domain TS puro, Port/Adapter & GitHub live',
+          summary: '3 Bounded Context, Domain TS puro, Schemi Zod & Catalogo JSON',
           details:
-            'Il server NestJS che alimenta Angular Learning Hub separa Presentation, Application (Use Case + Port Symbol), Domain 100% puro e Infrastructure (GitHub API + FS confinato). Fai drill-down per esplorare i 3 Bounded Context.',
+            'Il server NestJS che alimenta Angular Learning Hub separa Presentation, Application (Use Case + Port Symbol), Domain 100% puro con schemi Zod e Infrastructure (Catalogo JSON 16 file, GitHub API e FS confinato). Fai drill-down o apri la scheda dedicata "NestJS DDD & Schemi Zod".',
           takeaways: [
             '3 Bounded Context autonomi: Catalog, Study Docs e Source Access',
-            'Domain 100% TypeScript puro senza import da @nestjs/*',
+            'Domain 100% TypeScript puro con contratti Zod e zero import da @nestjs/*',
             'Port astratte collegate agli adapter nei moduli NestJS',
           ],
           x: 705,
@@ -298,6 +298,14 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
           studyDocSlug: 'architettura-nestjs-ddd',
           fileLinks: [
             {
+              label: 'server / app.module.ts',
+              repoPath: 'server/app.module.ts',
+            },
+            {
+              label: 'server / catalog.schema.ts (Zod)',
+              repoPath: 'server/catalog/domain/catalog.schema.ts',
+            },
+            {
               label: 'Scheda: Architettura NestJS DDD',
               repoPath: 'docs/study/architettura-nestjs-ddd.md',
             },
@@ -306,7 +314,7 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
             id: 'nestjs-ddd-layers',
             title: 'Drill-down: Backend NestJS in DDD & Clean Architecture',
             subtitle:
-              'Composition Root modulare con 3 Bounded Context, Dependency Rule verso il Domain puro e adapter sostituibili.',
+              'Composition Root modulare con 3 Bounded Context, Dependency Rule verso il Domain puro, schemi Zod e adapter sostituibili.',
             canvasWidth: 1060,
             canvasHeight: 480,
             nodes: [
@@ -326,11 +334,19 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
                 width: 205,
                 height: 122,
                 tone: 'crimson',
-                studyDocSlug: 'architettura-nestjs-ddd',
+                studyDocSlug: 'nestjs-clean-architecture-layers',
                 fileLinks: [
                   {
-                    label: 'Scheda: Architettura NestJS DDD',
-                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                    label: 'server / main.ts',
+                    repoPath: 'server/main.ts',
+                  },
+                  {
+                    label: 'server / catalog.controller.ts',
+                    repoPath: 'server/catalog/presentation/catalog.controller.ts',
+                  },
+                  {
+                    label: 'server / source-files.controller.ts',
+                    repoPath: 'server/source-access/presentation/source-files.controller.ts',
                   },
                 ],
               },
@@ -338,23 +354,31 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
                 id: 'bc-catalog',
                 kicker: 'BC 1 · Application',
                 label: 'Catalog Context',
-                summary: 'GetCourseCatalogUseCase + CourseTreeGatewayPort',
+                summary: 'GetCourseCatalogUseCase + Zod JSON Repo + Fallback GitHub',
                 details:
-                  'Orchestra la lettura dell’albero del repository tramite Port astratta e delega la selezione degli snapshot finali e la costruzione dell’albero file alle policy pure del dominio.',
+                  'Legge in prima battuta i 16 file JSON validati con Zod (data/catalog/), ricade su GitHub Tree API se assenti e integra i 4 moduli server locali scansionati in sola lettura.',
                 takeaways: [
-                  'Cache TTL in memoria separata dal dominio puro',
-                  'Testabile con fake gateway in memoria via node:test',
+                  'Validazione strutturale con Zod prima di esporre i dati',
+                  'Testabile con fake repository e scanner in memoria via node:test',
                 ],
                 x: 345,
                 y: 25,
                 width: 240,
                 height: 118,
                 tone: 'indigo',
-                studyDocSlug: 'architettura-nestjs-ddd',
+                studyDocSlug: 'nestjs-catalogo-json-zod',
                 fileLinks: [
                   {
-                    label: 'Scheda: Architettura NestJS DDD',
-                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                    label: 'server / get-course-catalog.use-case.ts',
+                    repoPath: 'server/catalog/application/get-course-catalog.use-case.ts',
+                  },
+                  {
+                    label: 'server / catalog.module.ts',
+                    repoPath: 'server/catalog/catalog.module.ts',
+                  },
+                  {
+                    label: 'data/catalog / manifest.json',
+                    repoPath: 'data/catalog/manifest.json',
                   },
                 ],
               },
@@ -374,11 +398,15 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
                 width: 240,
                 height: 118,
                 tone: 'indigo',
-                studyDocSlug: 'architettura-nestjs-ddd',
+                studyDocSlug: 'nestjs-ddd-bounded-contexts',
                 fileLinks: [
                   {
-                    label: 'Scheda: Architettura NestJS DDD',
-                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                    label: 'server / get-study-doc-by-slug.use-case.ts',
+                    repoPath: 'server/study-docs/application/get-study-doc-by-slug.use-case.ts',
+                  },
+                  {
+                    label: 'server / study-docs.module.ts',
+                    repoPath: 'server/study-docs/study-docs.module.ts',
                   },
                 ],
               },
@@ -388,7 +416,7 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
                 label: 'Source Access Context',
                 summary: 'ReadSourceFileUseCase + Local/Remote Reader Ports',
                 details:
-                  'Applica la policy condivisa SafeRepoPath e smista code-snapshots/ verso GitHub Raw e docs/study/ verso il lettore locale confinato.',
+                  'Applica la policy condivisa SafeRepoPath e smista code-snapshots/ verso GitHub Raw e docs/study/, server/, data/catalog/ verso il lettore locale confinato.',
                 takeaways: [
                   'Routing esplicito per radice consentita',
                   'Blocco immediato di traversal prima di invocare qualsiasi adapter',
@@ -398,21 +426,25 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
                 width: 240,
                 height: 118,
                 tone: 'indigo',
-                studyDocSlug: 'architettura-nestjs-ddd',
+                studyDocSlug: 'nestjs-testing-sicurezza-ddd',
                 fileLinks: [
                   {
-                    label: 'Scheda: Architettura NestJS DDD',
-                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                    label: 'server / read-source-file.use-case.ts',
+                    repoPath: 'server/source-access/application/read-source-file.use-case.ts',
+                  },
+                  {
+                    label: 'server / source-access.module.ts',
+                    repoPath: 'server/source-access/source-access.module.ts',
                   },
                 ],
               },
               {
                 id: 'nestjs-domain-kernel',
                 kicker: 'Core Puro + Shared Kernel',
-                label: 'Domain (100% TS Puro)',
-                summary: 'SafeRepoPath, CatalogBuilder, StudyDocParser, RemoteUrlPolicy',
+                label: 'Domain (100% TS Puro & Zod)',
+                summary: 'SafeRepoPath, CatalogSchema (Zod), CatalogBuilder, StudyDocParser',
                 details:
-                  'Cuore del backend privo di qualsiasi import da @nestjs/* o I/O. Contiene tutte le invarianti di dominio, le policy di confinamento e la costruzione sicura degli URL GitHub.',
+                  'Cuore del backend privo di qualsiasi import da @nestjs/* o I/O. Contiene le invarianti di dominio, gli schemi Zod del catalogo JSON, le policy di confinamento e la costruzione degli URL GitHub.',
                 takeaways: [
                   'Zero dipendenze da framework o librerie HTTP',
                   'Copertura unitaria completa in millisecondi con node:test',
@@ -422,21 +454,29 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
                 width: 330,
                 height: 145,
                 tone: 'emerald',
-                studyDocSlug: 'architettura-nestjs-ddd',
+                studyDocSlug: 'nestjs-clean-architecture-layers',
                 fileLinks: [
                   {
-                    label: 'Scheda: Architettura NestJS DDD',
-                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                    label: 'server / catalog.schema.ts (Zod)',
+                    repoPath: 'server/catalog/domain/catalog.schema.ts',
+                  },
+                  {
+                    label: 'server / safe-repo-path.policy.ts',
+                    repoPath: 'server/shared/domain/safe-repo-path.policy.ts',
+                  },
+                  {
+                    label: 'server / study-doc.parser.ts',
+                    repoPath: 'server/study-docs/domain/study-doc.parser.ts',
                   },
                 ],
               },
               {
                 id: 'nestjs-infra-adapters',
                 kicker: 'Infrastructure Adapters',
-                label: 'GitHub API & FS Confinato',
-                summary: 'GitHubTreeGateway, GitHubRawReader, FsConfinedReader',
+                label: 'JSON Catalog, GitHub & FS Confinato',
+                summary: 'JsonCatalogRepo, GitHubTreeGateway, FsServerScanner, FsConfinedReader',
                 details:
-                  'Implementa le Port tramite provider NestJS con Symbol token: lettura remota su origini fisse (api.github.com / raw.githubusercontent.com) con cache TTL/LRU e lettura locale protetta da realpathSync.',
+                  'Implementa le Port tramite provider NestJS con Symbol token: lettura del catalogo JSON validato con Zod, lettura remota su origini fisse con cache TTL/LRU e lettura locale protetta da realpathSync.',
                 takeaways: [
                   'Sostituibile senza toccare Domain né Use Case',
                   'Timeout di rete, limite 512 KB e protezione symlink',
@@ -446,11 +486,19 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
                 width: 330,
                 height: 145,
                 tone: 'slate',
-                studyDocSlug: 'architettura-nestjs-ddd',
+                studyDocSlug: 'nestjs-testing-sicurezza-ddd',
                 fileLinks: [
                   {
-                    label: 'Scheda: Architettura NestJS DDD',
-                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                    label: 'server / json-catalog-repository.adapter.ts',
+                    repoPath: 'server/catalog/infrastructure/json-catalog-repository.adapter.ts',
+                  },
+                  {
+                    label: 'server / local-path-confinement.ts',
+                    repoPath: 'server/source-access/infrastructure/local-path-confinement.ts',
+                  },
+                  {
+                    label: 'server / fs-server-files-scanner.adapter.ts',
+                    repoPath: 'server/catalog/infrastructure/fs-server-files-scanner.adapter.ts',
                   },
                 ],
               },
@@ -1285,6 +1333,571 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
         { id: 'a3', from: 'router-guards', to: 'signal-store', label: 'Route Inputs / Resolvers' },
         { id: 'a4', from: 'reactive-forms', to: 'http-interceptors', label: 'Submit validato' },
         { id: 'a5', from: 'reactive-forms', to: 'router-guards', label: 'canDeactivate', dashed: true },
+      ],
+    },
+  },
+  {
+    id: 'nestjs-ddd-zod',
+    shortTitle: 'NestJS DDD & Schemi Zod',
+    category: 'Backend & Validazione',
+    root: {
+      id: 'nestjs-ddd-zod-root',
+      title: 'Backend NestJS DDD, Clean Architecture & Pipeline Zod',
+      subtitle:
+        'Mappa interattiva del server NestJS: 3 Bounded Context, Domain TS puro, catalogo JSON validato con Zod (16 file) e confinamento read-only. Fai drill-down su Catalog & Zod o Infrastructure.',
+      canvasWidth: 1100,
+      canvasHeight: 480,
+      nodes: [
+        {
+          id: 'srv-composition',
+          kicker: 'Composition Root · HTTP',
+          label: 'Bootstrap & REST Controllers',
+          summary: 'main.ts, AppModule e 3 controller sottili (/api/*)',
+          details:
+            'Il server NestJS espone solo endpoint read-only (/api/catalog, /api/docs, /api/files) e monta la SPA Angular statica in produzione. I controller traducono gli errori di dominio in HTTP status senza contenere logica applicativa.',
+          takeaways: [
+            'AppModule compone CatalogModule, StudyDocsModule e SourceAccessModule',
+            'Errori di dominio tradotti in 400 / 403 / 404 / 502 ai confini HTTP',
+            'Middleware Express statico separato dai controller NestJS',
+          ],
+          x: 15,
+          y: 162,
+          width: 220,
+          height: 156,
+          tone: 'crimson',
+          studyDocSlug: 'architettura-nestjs-ddd',
+          fileLinks: [
+            {
+              label: 'server / main.ts',
+              repoPath: 'server/main.ts',
+            },
+            {
+              label: 'server / app.module.ts',
+              repoPath: 'server/app.module.ts',
+            },
+            {
+              label: 'server / catalog.controller.ts',
+              repoPath: 'server/catalog/presentation/catalog.controller.ts',
+            },
+            {
+              label: 'server / source-files.controller.ts',
+              repoPath: 'server/source-access/presentation/source-files.controller.ts',
+            },
+          ],
+        },
+        {
+          id: 'srv-bc-catalog',
+          kicker: 'BC 1 · Catalog & Zod',
+          label: 'Catalog Bounded Context',
+          summary: 'GetCourseCatalogUseCase · 16 JSON Zod + Fallback GitHub + Moduli Server',
+          details:
+            'Carica le 15 sezioni Angular dal catalogo JSON validato con Zod (con fallback live su GitHub Tree API) e unisce i 4 moduli del backend NestJS e degli schemi Zod scansionati in sola lettura. Fai drill-down per la pipeline Zod completa.',
+          takeaways: [
+            'Priorità al catalogo JSON locale con fallback trasparente su GitHub',
+            '3 Port disaccoppiate tramite Symbol token (Repo, TreeGateway, LocalScanner)',
+            'Integrazione pulita dei moduli server tramite policy pura di dominio',
+          ],
+          x: 380,
+          y: 18,
+          width: 255,
+          height: 132,
+          tone: 'indigo',
+          studyDocSlug: 'nestjs-catalogo-json-zod',
+          fileLinks: [
+            {
+              label: 'server / get-course-catalog.use-case.ts',
+              repoPath: 'server/catalog/application/get-course-catalog.use-case.ts',
+            },
+            {
+              label: 'server / catalog.module.ts',
+              repoPath: 'server/catalog/catalog.module.ts',
+            },
+            {
+              label: 'server / catalog.schema.ts',
+              repoPath: 'server/catalog/domain/catalog.schema.ts',
+            },
+          ],
+          drillDownGraph: {
+            id: 'nestjs-zod-pipeline',
+            title: 'Drill-down: Pipeline Schemi Zod & Catalogo JSON (16 File)',
+            subtitle:
+              'Dal comando CLI sync:catalog alla validazione Zod a runtime fino al merge con i moduli NestJS locali.',
+            canvasWidth: 1120,
+            canvasHeight: 470,
+            nodes: [
+              {
+                id: 'zod-cli-sync',
+                kicker: 'Offline Sync CLI',
+                label: 'sync-catalog-json.cli.ts',
+                summary: 'npm run sync:catalog · genera 1 manifest + 15 sezioni JSON',
+                details:
+                  'Interroga il GitHub Tree API una sola volta offline, filtra gli snapshot finali delle 15 sezioni tramite CatalogBuilderPolicy, valida ogni payload con Zod e scrive i 16 file JSON ordinati su disco.',
+                takeaways: [
+                  'Nessuna chiamata GitHub necessaria all’avvio della SPA',
+                  'Output deterministico e versionabile in Git',
+                ],
+                x: 15,
+                y: 162,
+                width: 225,
+                height: 145,
+                tone: 'amber',
+                studyDocSlug: 'nestjs-catalogo-json-zod',
+                fileLinks: [
+                  {
+                    label: 'server / sync-catalog-json.cli.ts',
+                    repoPath: 'server/catalog/infrastructure/sync-catalog-json.cli.ts',
+                  },
+                  {
+                    label: 'server / catalog-builder.policy.ts',
+                    repoPath: 'server/catalog/domain/catalog-builder.policy.ts',
+                  },
+                ],
+              },
+              {
+                id: 'zod-schemas',
+                kicker: 'Domain · Schemi Zod',
+                label: 'catalog.schema.ts',
+                summary: 'CatalogManifestSchema, SectionCatalogFileSchema, RepoFileEntrySchema',
+                details:
+                  'Definisce il contratto rigoroso di ogni file JSON: versione schema, formato sezioni, path confinati sotto code-snapshots/, percorsi tracciati e validazione dei campi didattici.',
+                takeaways: [
+                  'Blocca dati corrotti o path fuori perimetro già in fase di parsing',
+                  'Zero duplicazione fra tipi TypeScript e validatori runtime',
+                ],
+                x: 385,
+                y: 35,
+                width: 265,
+                height: 150,
+                tone: 'emerald',
+                studyDocSlug: 'nestjs-catalogo-json-zod',
+                fileLinks: [
+                  {
+                    label: 'server / catalog.schema.ts',
+                    repoPath: 'server/catalog/domain/catalog.schema.ts',
+                  },
+                  {
+                    label: 'server / catalog.schema.test.ts',
+                    repoPath: 'server/catalog/domain/catalog.schema.test.ts',
+                  },
+                ],
+              },
+              {
+                id: 'zod-json-files',
+                kicker: 'Dati Strutturati · 16 File',
+                label: 'data/catalog/*.json',
+                summary: 'manifest.json + 15 file sections/*.json (solo snapshot finali)',
+                details:
+                  'Separare l’indice globale (manifest.json) dai 15 file per sezione mantiene i file leggibili, riduce i diff Git e permette validazioni granulari per singolo modulo del corso.',
+                takeaways: [
+                  '1 manifest indice + 15 JSON per sezione (16 file totali)',
+                  'Contiene SHA del commit sorgente, file evidenziati e albero snapshot finale',
+                ],
+                x: 385,
+                y: 270,
+                width: 265,
+                height: 150,
+                tone: 'crimson',
+                studyDocSlug: 'nestjs-catalogo-json-zod',
+                fileLinks: [
+                  {
+                    label: 'data/catalog / manifest.json',
+                    repoPath: 'data/catalog/manifest.json',
+                  },
+                  {
+                    label: 'data/catalog / 02-essentials.json',
+                    repoPath: 'data/catalog/sections/02-essentials.json',
+                  },
+                ],
+              },
+              {
+                id: 'zod-repo-adapter',
+                kicker: 'Infrastructure · Primary',
+                label: 'JsonCatalogRepositoryAdapter',
+                summary: 'Legge e valida manifest + 15 sezioni con .safeParse() e cache',
+                details:
+                  'Implementa CatalogRepositoryPort: verifica il confinamento locale, esegue il parsing Zod di manifest.json e di tutte le 15 sezioni referenziate e ricompone l’aggregato CourseCatalog in memoria.',
+                takeaways: [
+                  'Se un JSON è assente o invalido, restituisce null attivando il fallback',
+                  'Cache in memoria dopo la prima validazione riuscita',
+                ],
+                x: 795,
+                y: 35,
+                width: 305,
+                height: 150,
+                tone: 'indigo',
+                studyDocSlug: 'nestjs-catalogo-json-zod',
+                fileLinks: [
+                  {
+                    label: 'server / json-catalog-repository.adapter.ts',
+                    repoPath: 'server/catalog/infrastructure/json-catalog-repository.adapter.ts',
+                  },
+                  {
+                    label: 'server / get-course-catalog.use-case.ts',
+                    repoPath: 'server/catalog/application/get-course-catalog.use-case.ts',
+                  },
+                ],
+              },
+              {
+                id: 'zod-fallback-scanner',
+                kicker: 'Fallback & Server Explorer',
+                label: 'GitHub Gateway + FsServerScanner',
+                summary: 'GitHubTreeGatewayAdapter + moduli server/ e data/catalog/',
+                details:
+                  'In caso di assenza dei JSON locali, GitHubTreeGatewayAdapter ricrea il catalogo live; in parallelo FsServerFilesScannerAdapter espone in sola lettura i file reali di server/ e data/catalog/ nell’Esploratore.',
+                takeaways: [
+                  'Resilienza automatica grazie al fallback su GitHub Tree API',
+                  'ServerModulesCatalogPolicy raggruppa il backend in 4 moduli esplorabili',
+                ],
+                x: 795,
+                y: 270,
+                width: 305,
+                height: 150,
+                tone: 'slate',
+                studyDocSlug: 'nestjs-ddd-bounded-contexts',
+                fileLinks: [
+                  {
+                    label: 'server / github-tree-gateway.adapter.ts',
+                    repoPath: 'server/catalog/infrastructure/github-tree-gateway.adapter.ts',
+                  },
+                  {
+                    label: 'server / fs-server-files-scanner.adapter.ts',
+                    repoPath: 'server/catalog/infrastructure/fs-server-files-scanner.adapter.ts',
+                  },
+                  {
+                    label: 'server / server-modules-catalog.policy.ts',
+                    repoPath: 'server/catalog/domain/server-modules-catalog.policy.ts',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { id: 'z1', from: 'zod-cli-sync', to: 'zod-schemas', label: 'Valida output' },
+              { id: 'z2', from: 'zod-cli-sync', to: 'zod-json-files', label: 'Scrive 16 JSON' },
+              { id: 'z3', from: 'zod-json-files', to: 'zod-repo-adapter', label: 'Lettura locale' },
+              { id: 'z4', from: 'zod-schemas', to: 'zod-repo-adapter', label: 'safeParse()', dashed: true },
+              { id: 'z5', from: 'zod-repo-adapter', to: 'zod-fallback-scanner', label: 'Fallback / Merge', dashed: true },
+            ],
+          },
+        },
+        {
+          id: 'srv-bc-study',
+          kicker: 'BC 2 · Study Docs',
+          label: 'Study Docs Bounded Context',
+          summary: 'List & GetStudyDocUseCase · StudyDocSlug · Front-Matter Parser',
+          details:
+            'Gestisce le 24 schede didattiche Markdown in docs/study/ (15 sezioni Angular + 9 guide trasversali tra cui le 5 su NestJS DDD & Zod), validando gli slug tramite Value Object puro.',
+          takeaways: [
+            'StudyDocSlug impedisce caratteri non validi e path traversal',
+            'Parser puro per front-matter YAML, categoria e minuti di lettura',
+          ],
+          x: 380,
+          y: 174,
+          width: 255,
+          height: 132,
+          tone: 'indigo',
+          studyDocSlug: 'nestjs-ddd-bounded-contexts',
+          fileLinks: [
+            {
+              label: 'server / study-docs.module.ts',
+              repoPath: 'server/study-docs/study-docs.module.ts',
+            },
+            {
+              label: 'server / study-doc.parser.ts',
+              repoPath: 'server/study-docs/domain/study-doc.parser.ts',
+            },
+            {
+              label: 'server / get-study-doc-by-slug.use-case.ts',
+              repoPath: 'server/study-docs/application/get-study-doc-by-slug.use-case.ts',
+            },
+            {
+              label: 'server / fs-study-doc-repository.adapter.ts',
+              repoPath: 'server/study-docs/infrastructure/fs-study-doc-repository.adapter.ts',
+            },
+          ],
+        },
+        {
+          id: 'srv-bc-source',
+          kicker: 'BC 3 · Source Access',
+          label: 'Source Access Bounded Context',
+          summary: 'ReadSourceFileUseCase · Remote GitHub vs Local Confined FS',
+          details:
+            'Punto unico di lettura dei file sorgente per lo Source Code Drawer: valida ogni path con SafeRepoPath e instrada code-snapshots/ verso GitHub Raw, mentre docs/study/, server/ e data/catalog/ restano sempre confinati sul disco locale.',
+          takeaways: [
+            'Routing rigoroso basato sulla radice validata (matchedRoot)',
+            'I file del server e del catalogo JSON non vengono mai richiesti su GitHub',
+          ],
+          x: 380,
+          y: 330,
+          width: 255,
+          height: 132,
+          tone: 'indigo',
+          studyDocSlug: 'nestjs-testing-sicurezza-ddd',
+          fileLinks: [
+            {
+              label: 'server / source-access.module.ts',
+              repoPath: 'server/source-access/source-access.module.ts',
+            },
+            {
+              label: 'server / read-source-file.use-case.ts',
+              repoPath: 'server/source-access/application/read-source-file.use-case.ts',
+            },
+            {
+              label: 'server / remote-source-url.policy.ts',
+              repoPath: 'server/source-access/domain/remote-source-url.policy.ts',
+            },
+            {
+              label: 'server / github-raw-file-reader.adapter.ts',
+              repoPath: 'server/source-access/infrastructure/github-raw-file-reader.adapter.ts',
+            },
+          ],
+        },
+        {
+          id: 'srv-zod-catalog-json',
+          kicker: 'Storage Strutturato · Zod',
+          label: 'Catalogo JSON (16 File)',
+          summary: 'data/catalog/manifest.json + 15 sections/*.json',
+          details:
+            'Archivio versionato degli snapshot finali delle 15 sezioni del corso Angular. Validato sia in generazione (CLI sync:catalog) sia a runtime da JsonCatalogRepositoryAdapter tramite gli schemi Zod di dominio.',
+          takeaways: [
+            'Zero latenza di rete in avvio rispetto al tree API live',
+            'Ogni file è ispezionabile direttamente nel Source Code Drawer',
+          ],
+          x: 785,
+          y: 18,
+          width: 295,
+          height: 132,
+          tone: 'amber',
+          studyDocSlug: 'nestjs-catalogo-json-zod',
+          fileLinks: [
+            {
+              label: 'data/catalog / manifest.json',
+              repoPath: 'data/catalog/manifest.json',
+            },
+            {
+              label: 'data/catalog / 02-essentials.json',
+              repoPath: 'data/catalog/sections/02-essentials.json',
+            },
+            {
+              label: 'server / json-catalog-repository.adapter.ts',
+              repoPath: 'server/catalog/infrastructure/json-catalog-repository.adapter.ts',
+            },
+            {
+              label: 'server / sync-catalog-json.cli.ts',
+              repoPath: 'server/catalog/infrastructure/sync-catalog-json.cli.ts',
+            },
+          ],
+        },
+        {
+          id: 'srv-domain-zod',
+          kicker: 'Core Puro · Shared Kernel',
+          label: 'Domain TS Puro & Contratti Zod',
+          summary: 'SafeRepoPath, CatalogSchema, CatalogBuilder, ServerModulesPolicy',
+          details:
+            'Nessun import da @nestjs/*, node:fs o fetch: tutte le invarianti di dominio, gli schemi Zod del catalogo JSON, la costruzione dei 4 moduli server e le policy di sicurezza vivono in TypeScript puro testabile in millisecondi.',
+          takeaways: [
+            'Single Source of Truth: tipi TS derivati via z.infer dagli schemi Zod',
+            'SafeRepoPath ammette solo code-snapshots/, docs/study/, server/ e data/catalog/',
+            'Copertura unitaria diretta con node:test senza bootstrap NestJS',
+          ],
+          x: 785,
+          y: 174,
+          width: 295,
+          height: 132,
+          tone: 'emerald',
+          studyDocSlug: 'nestjs-clean-architecture-layers',
+          fileLinks: [
+            {
+              label: 'server / catalog.schema.ts (Zod)',
+              repoPath: 'server/catalog/domain/catalog.schema.ts',
+            },
+            {
+              label: 'server / safe-repo-path.policy.ts',
+              repoPath: 'server/shared/domain/safe-repo-path.policy.ts',
+            },
+            {
+              label: 'server / catalog-builder.policy.ts',
+              repoPath: 'server/catalog/domain/catalog-builder.policy.ts',
+            },
+            {
+              label: 'server / server-modules-catalog.policy.ts',
+              repoPath: 'server/catalog/domain/server-modules-catalog.policy.ts',
+            },
+          ],
+        },
+        {
+          id: 'srv-infra-confinement',
+          kicker: 'Infrastructure & Sicurezza',
+          label: 'Confinamento FS & Adapter Remoti',
+          summary: 'realpathSync, allowlist estensioni, origine GitHub bloccata',
+          details:
+            'Difesa in profondità nell’infrastruttura: i file locali passano per realpathSync e limiti di dimensione (512 KB), bloccando .env, symlink esterni e directory non autorizzate. Fai drill-down per ispezionare tutti gli strati di sicurezza.',
+          takeaways: [
+            'Confinamento canonico con fs.realpathSync contro escape via symlink',
+            'Estensioni testuali in allowlist (.ts, .json, .md, ecc.) e blocco file nascosti',
+            'Origini remote fisse su api.github.com e raw.githubusercontent.com',
+          ],
+          x: 785,
+          y: 330,
+          width: 295,
+          height: 132,
+          tone: 'slate',
+          studyDocSlug: 'nestjs-testing-sicurezza-ddd',
+          fileLinks: [
+            {
+              label: 'server / local-path-confinement.ts',
+              repoPath: 'server/source-access/infrastructure/local-path-confinement.ts',
+            },
+            {
+              label: 'server / fs-confined-file-reader.adapter.ts',
+              repoPath: 'server/source-access/infrastructure/fs-confined-file-reader.adapter.ts',
+            },
+            {
+              label: 'server / fs-server-files-scanner.adapter.ts',
+              repoPath: 'server/catalog/infrastructure/fs-server-files-scanner.adapter.ts',
+            },
+            {
+              label: 'server / github-tree-gateway.adapter.ts',
+              repoPath: 'server/catalog/infrastructure/github-tree-gateway.adapter.ts',
+            },
+          ],
+          drillDownGraph: {
+            id: 'nestjs-security-layers',
+            title: 'Drill-down: Difesa in Profondità e Confinamento Read-Only',
+            subtitle:
+              'Come ogni richiesta GET /api/files attraversa Domain Policy, Routing Use Case e Confinamento Infrastrutturale.',
+            canvasWidth: 1120,
+            canvasHeight: 460,
+            nodes: [
+              {
+                id: 'sec-safe-path',
+                kicker: 'Layer 1 · Domain Policy',
+                label: 'SafeRepoPath (Allowlist)',
+                summary: 'Normalizza slash, blocca .., segmenti nascosti (.env) ed estensioni vietate',
+                details:
+                  'Prima di toccare disco o rete, SafeRepoPath.create() accetta esclusivamente file testuali dentro code-snapshots/, docs/study/, server/ e data/catalog/, rifiutando null byte, traversal e segreti.',
+                takeaways: [
+                  'Validazione 100% pura e deterministica nel Shared Kernel',
+                  'Estensioni consentite limitate a codice sorgente, JSON e documentazione',
+                ],
+                x: 15,
+                y: 155,
+                width: 245,
+                height: 148,
+                tone: 'emerald',
+                studyDocSlug: 'nestjs-testing-sicurezza-ddd',
+                fileLinks: [
+                  {
+                    label: 'server / safe-repo-path.policy.ts',
+                    repoPath: 'server/shared/domain/safe-repo-path.policy.ts',
+                  },
+                  {
+                    label: 'server / safe-repo-path.policy.test.ts',
+                    repoPath: 'server/shared/domain/safe-repo-path.policy.test.ts',
+                  },
+                ],
+              },
+              {
+                id: 'sec-router-uc',
+                kicker: 'Layer 2 · Application',
+                label: 'ReadSourceFileUseCase',
+                summary: 'Instrada code-snapshots/ a remoto e le altre 3 radici a locale',
+                details:
+                  'Lo Use Case non accetta URL arbitrari: seleziona l’adapter esclusivamente in base al prefisso validato (matchedRoot) restituito da SafeRepoPath.',
+                takeaways: [
+                  'server/, data/catalog/ e docs/study/ non escono mai verso la rete',
+                  'Testato con fake reader per verificare isolamento tra locale e remoto',
+                ],
+                x: 405,
+                y: 155,
+                width: 265,
+                height: 148,
+                tone: 'indigo',
+                studyDocSlug: 'nestjs-testing-sicurezza-ddd',
+                fileLinks: [
+                  {
+                    label: 'server / read-source-file.use-case.ts',
+                    repoPath: 'server/source-access/application/read-source-file.use-case.ts',
+                  },
+                  {
+                    label: 'server / read-source-file.use-case.test.ts',
+                    repoPath: 'server/source-access/application/read-source-file.use-case.test.ts',
+                  },
+                ],
+              },
+              {
+                id: 'sec-local-fs',
+                kicker: 'Layer 3a · Local FS',
+                label: 'FsConfinedFileReader (realpathSync)',
+                summary: 'Verifica percorso canonico dentro la workspace root e limite 512 KB',
+                details:
+                  'resolveConfinedLocalPath() risolve tutti i link simbolici con fs.realpathSync() e verifica che il target resti strettamente dentro la radice consentita, prevenendo fughe su file di sistema o fuori progetto.',
+                takeaways: [
+                  'Protegge da symlink escape e file troppo grandi (> 512 KB)',
+                  'Stesso confinamento applicato allo scanner di server/ e data/catalog/',
+                ],
+                x: 815,
+                y: 35,
+                width: 285,
+                height: 162,
+                tone: 'slate',
+                studyDocSlug: 'nestjs-testing-sicurezza-ddd',
+                fileLinks: [
+                  {
+                    label: 'server / local-path-confinement.ts',
+                    repoPath: 'server/source-access/infrastructure/local-path-confinement.ts',
+                  },
+                  {
+                    label: 'server / fs-confined-file-reader.adapter.ts',
+                    repoPath: 'server/source-access/infrastructure/fs-confined-file-reader.adapter.ts',
+                  },
+                ],
+              },
+              {
+                id: 'sec-remote-gh',
+                kicker: 'Layer 3b · Remote GitHub',
+                label: 'GitHubRawFileReader (Origin Lock)',
+                summary: 'URL fisso su raw.githubusercontent.com + timeout + cache LRU',
+                details:
+                  'buildSafeRawGitHubUrl() codifica ogni segmento e vincola l’host esclusivamente al repository del corso su raw.githubusercontent.com, con timeout di rete e cache in memoria.',
+                takeaways: [
+                  'Impossibile indirizzare richieste HTTP verso host arbitrari',
+                  'Cache LRU in memoria e gestione pulita di 404 / timeout',
+                ],
+                x: 815,
+                y: 255,
+                width: 285,
+                height: 162,
+                tone: 'amber',
+                studyDocSlug: 'nestjs-testing-sicurezza-ddd',
+                fileLinks: [
+                  {
+                    label: 'server / remote-source-url.policy.ts',
+                    repoPath: 'server/source-access/domain/remote-source-url.policy.ts',
+                  },
+                  {
+                    label: 'server / github-raw-file-reader.adapter.ts',
+                    repoPath: 'server/source-access/infrastructure/github-raw-file-reader.adapter.ts',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { id: 's1', from: 'sec-safe-path', to: 'sec-router-uc', label: 'SafeRepoPath' },
+              { id: 's2', from: 'sec-router-uc', to: 'sec-local-fs', label: 'server/ · data/' },
+              { id: 's3', from: 'sec-router-uc', to: 'sec-remote-gh', label: 'code-snapshots/' },
+            ],
+          },
+        },
+      ],
+      edges: [
+        { id: 'd1', from: 'srv-composition', to: 'srv-bc-catalog', label: 'GET /api/catalog' },
+        { id: 'd2', from: 'srv-composition', to: 'srv-bc-study', label: 'GET /api/docs' },
+        { id: 'd3', from: 'srv-composition', to: 'srv-bc-source', label: 'GET /api/files' },
+        { id: 'd4', from: 'srv-bc-catalog', to: 'srv-zod-catalog-json', label: '16 JSON + fallback' },
+        { id: 'd5', from: 'srv-bc-catalog', to: 'srv-domain-zod', label: 'Schemi Zod', dashed: true },
+        { id: 'd6', from: 'srv-bc-study', to: 'srv-domain-zod', label: 'Parser & Slug' },
+        { id: 'd7', from: 'srv-bc-source', to: 'srv-domain-zod', label: 'SafeRepoPath', dashed: true },
+        { id: 'd8', from: 'srv-bc-source', to: 'srv-infra-confinement', label: 'FS / GitHub Ports' },
       ],
     },
   },

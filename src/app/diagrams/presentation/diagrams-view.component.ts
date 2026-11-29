@@ -15,7 +15,7 @@ import { DiagramNodeTone } from '../domain/diagram.model';
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div class="max-w-2xl">
           <p class="text-xs font-medium text-[#4338CA] tracking-wide">
-            Architettura Visiva Interattiva · 5 Diagrammi Angular
+            Architettura Visiva Interattiva · {{ facade.diagrams.length }} Diagrammi Angular &amp; NestJS
           </p>
           <h1
             id="diagrams-heading"
@@ -24,7 +24,7 @@ import { DiagramNodeTone } from '../domain/diagram.model';
             Diagrammi Interattivi del Corso
           </h1>
           <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Trascina la tela, usa lo zoom o clicca qualsiasi nodo per aprire l’Inspector laterale, navigare nei sottolivelli e leggere i file reali del repository.
+            Trascina la tela, usa lo zoom o clicca qualsiasi nodo per aprire l’Inspector laterale, navigare nei sottolivelli e leggere i file reali del repository (Angular, NestJS e schemi Zod).
           </p>
         </div>
 
@@ -33,10 +33,10 @@ import { DiagramNodeTone } from '../domain/diagram.model';
         </div>
       </div>
 
-      <!-- 5-Diagram Selector Tabs -->
+      <!-- Diagram Selector Tabs -->
       <div
         role="tablist"
-        aria-label="Seleziona diagramma Angular"
+        aria-label="Seleziona diagramma interattivo"
         class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl overflow-x-auto"
       >
         @for (diagram of facade.diagrams; track diagram.id) {
@@ -280,7 +280,7 @@ import { DiagramNodeTone } from '../domain/diagram.model';
               @if (node.fileLinks.length > 0) {
                 <div class="pt-4 border-t border-slate-200">
                   <h3 class="text-xs font-semibold text-slate-500 tracking-wide mb-2.5">
-                    File Reali in code-snapshots/
+                    File Reali nel Repository
                   </h3>
                   <div class="space-y-2">
                     @for (link of node.fileLinks; track link.repoPath) {

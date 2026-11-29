@@ -18,13 +18,14 @@ import {
 /** Versione corrente del formato JSON dei file `manifest.json` e `sections/*.json`. */
 export const CATALOG_SCHEMA_VERSION = 1 as const;
 
-/** Schema Zod delle aree tematiche del corso. */
+/** Schema Zod delle aree tematiche del corso e dell'architettura backend. */
 export const CourseTrackSchema = z.enum([
   'Fondamenti',
   'Componenti & UI',
   'Architettura & Stato',
   'Dati, Form & Routing',
   'Performance & Produzione',
+  'Backend NestJS & Zod',
 ]);
 
 /** Schema Zod del livello di difficoltà di una sezione. */

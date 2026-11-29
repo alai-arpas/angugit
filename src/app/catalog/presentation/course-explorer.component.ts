@@ -16,7 +16,7 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div class="max-w-2xl">
           <p class="text-xs font-medium text-[#C81E45] tracking-wide">
-            Angular - The Complete Guide · Snapshot Finali
+            Angular - The Complete Guide · Snapshot Finali &amp; Backend NestJS/Zod
           </p>
           <h1
             id="explorer-heading"
@@ -25,7 +25,7 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
             Esploratore del Corso & Codice Sorgente
           </h1>
           <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Naviga le 15 sezioni reali del repository e ispeziona direttamente lo snapshot finale completo di ogni modulo nel Source Code Drawer.
+            Naviga le 15 sezioni del corso Angular e i 4 moduli del backend NestJS DDD (con schemi Zod e file JSON in <code class="font-mono text-xs">data/catalog/</code>) nel Source Code Drawer.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
             type="search"
             [value]="catalogFacade.query()"
             (input)="onSearchInput($event)"
-            placeholder="Filtra per titolo, concetto (es. Signals, OnPush, Guards)..."
+            placeholder="Filtra per titolo, concetto (es. Signals, OnPush, NestJS, Zod)..."
             class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4338CA] focus:outline-none focus:ring-2 focus:ring-[#4338CA]/15"
           />
         </div>
@@ -151,7 +151,8 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
                         {{ section.title }}
                       </p>
                       <p class="mt-1 text-xs text-slate-500 font-mono truncate">
-                        Snapshot finale: {{ section.finalSnapshotName }}
+                        {{ section.track === 'Backend NestJS & Zod' ? 'Modulo server:' : 'Snapshot finale:' }}
+                        {{ section.finalSnapshotName }}
                       </p>
                     </button>
                   </li>
@@ -213,7 +214,7 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
                 <div class="pt-5 border-t border-slate-200">
                   <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
                     <h3 class="text-xs font-semibold text-slate-500 tracking-wide">
-                      File Principali nello Snapshot Finale
+                      {{ section.track === 'Backend NestJS & Zod' ? 'File Principali del Modulo Server & Zod' : 'File Principali nello Snapshot Finale' }}
                     </h3>
                     <span class="font-mono text-xs text-slate-500 truncate">
                       {{ section.finalSnapshotPath }}
@@ -247,7 +248,7 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
                 <div class="pt-5 border-t border-slate-200">
                   <div class="flex items-center justify-between gap-2 mb-3">
                     <h3 class="text-xs font-semibold text-slate-500 tracking-wide">
-                      Albero Completo dello Snapshot Finale ({{ section.fileCount }} file)
+                      {{ section.track === 'Backend NestJS & Zod' ? 'Albero Completo del Modulo' : 'Albero Completo dello Snapshot Finale' }} ({{ section.fileCount }} file)
                     </h3>
                     <span class="text-xs text-slate-400">
                       Clicca un file per aprire il Source Code Drawer

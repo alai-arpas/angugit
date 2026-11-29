@@ -68,7 +68,12 @@ test('routes code-snapshots to remote reader and docs/study to local reader', as
     assert.equal(localRes.document.githubUrl, undefined);
   }
 
-  assert.deepEqual(getCounts(), { localCalls: 1, remoteCalls: 1 });
+  const serverRes = await useCase.execute('server/catalog/domain/catalog.schema.ts');
+  assert.equal(serverRes.ok, true);
+  const catalogJsonRes = await useCase.execute('data/catalog/manifest.json');
+  assert.equal(catalogJsonRes.ok, true);
+
+  assert.deepEqual(getCounts(), { localCalls: 3, remoteCalls: 1 });
 });
 
 test('rejects missing or forbidden paths before calling any adapter', async () => {

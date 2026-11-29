@@ -8,7 +8,7 @@
  */
 
 /** Directory radice esposte in sola lettura dal backend. */
-export const ALLOWED_ROOT_DIRS = ['code-snapshots', 'docs/study'] as const;
+export const ALLOWED_ROOT_DIRS = ['code-snapshots', 'docs/study', 'server', 'data/catalog'] as const;
 /** Tipo unione delle directory radice consentite. */
 export type AllowedRootDir = (typeof ALLOWED_ROOT_DIRS)[number];
 
@@ -133,7 +133,8 @@ export function validateSafePathPolicy(rawPath: string): PathPolicyResult {
     return {
       ok: false,
       code: 'FORBIDDEN_PATH',
-      message: 'Accesso consentito solo ai file dentro code-snapshots/ e docs/study/.',
+      message:
+        'Accesso consentito solo ai file dentro code-snapshots/, docs/study/, server/ e data/catalog/.',
     };
   }
 

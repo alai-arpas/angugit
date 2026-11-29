@@ -31,7 +31,11 @@ export function resolveMarkdownHref(rawHref: string): ResolvedMarkdownLink {
     return { kind: 'blocked', reason: 'Path traversal in link' };
   }
 
-  if (cleaned.startsWith('code-snapshots/')) {
+  if (
+    cleaned.startsWith('code-snapshots/') ||
+    cleaned.startsWith('server/') ||
+    cleaned.startsWith('data/catalog/')
+  ) {
     return { kind: 'repo-file', repoPath: cleaned };
   }
 

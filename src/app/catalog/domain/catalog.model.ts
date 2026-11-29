@@ -3,7 +3,8 @@ export type CourseTrack =
   | 'Componenti & UI'
   | 'Architettura & Stato'
   | 'Dati, Form & Routing'
-  | 'Performance & Produzione';
+  | 'Performance & Produzione'
+  | 'Backend NestJS & Zod';
 
 export interface RepoFileEntry {
   name: string;
@@ -70,6 +71,7 @@ export const COURSE_TRACKS: ReadonlyArray<CourseTrack | 'Tutte'> = [
   'Architettura & Stato',
   'Dati, Form & Routing',
   'Performance & Produzione',
+  'Backend NestJS & Zod',
 ];
 
 export function filterCourseSections(
