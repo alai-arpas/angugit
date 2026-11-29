@@ -1,3 +1,11 @@
+/**
+ * @file Adapter su filesystem locale per leggere le schede Markdown da `docs/study/`.
+ * @boundedContext Study Docs
+ * @layer Infrastructure (Adapter per {@link StudyDocRepositoryPort})
+ *
+ * Ogni file letto viene prima validato tramite {@link resolveSafeLocalFilePath}
+ * per prevenire path traversal e symlink esterni alla directory `docs/study/`.
+ */
 import { Injectable } from '@nestjs/common';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
@@ -6,11 +14,13 @@ import { StudyDocRepositoryPort } from '../application/study-doc-repository.port
 import { RawStudyDocFile } from '../domain/study-doc.model';
 import { isValidStudyDocSlug } from '../domain/study-doc.parser';
 
+/** Implementazione filesystem di {@link StudyDocRepositoryPort} con scoperta dinamica dei `.md`. */
 @Injectable()
 export class FsStudyDocRepositoryAdapter implements StudyDocRepositoryPort {
   private readonly repoRoot = process.cwd();
   private readonly docsDir = path.join(this.repoRoot, 'docs', 'study');
 
+  /** Scansiona `docs/study/` e legge tutti i file `.md` con slug valido e percorso confinato. */
   async findAllRaw(): Promise<readonly RawStudyDocFile[]> {
     let entries: string[];
     try {
@@ -37,6 +47,7 @@ export class FsStudyDocRepositoryAdapter implements StudyDocRepositoryPort {
     return results;
   }
 
+  /** Legge il singolo file `docs/study/<slug>.md` dopo validazione slug e confinamento `realpathSync`. */
   async findRawBySlug(slug: string): Promise<RawStudyDocFile | null> {
     if (!isValidStudyDocSlug(slug)) {
       return null;

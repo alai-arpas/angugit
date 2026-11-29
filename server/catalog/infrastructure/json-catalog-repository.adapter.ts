@@ -1,3 +1,14 @@
+/**
+ * @file Adapter di infrastruttura che legge il catalogo dai 16 file JSON in `data/catalog/`.
+ * @boundedContext Catalog
+ * @layer Infrastructure (Adapter per {@link CatalogRepositoryPort})
+ *
+ * Sicurezza e integrità:
+ * - Verifica che `manifest.json` e tutti i file `sections/*.json` restino confinati
+ *   nel perimetro reale su disco tramite `fs.realpathSync` (bloccando traversal e symlink).
+ * - Valida ogni file con gli schemi Zod del Domain (`parseCatalogManifest`, `parseCourseSectionFile`).
+ * - Mantiene in memoria il catalogo validato per servire `GET /api/catalog` senza I/O ripetuto.
+ */
 import { Injectable } from '@nestjs/common';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -5,6 +16,7 @@ import { CatalogRepositoryPort } from '../application/catalog-repository.port';
 import { CourseCatalog, CourseSection } from '../domain/catalog.model';
 import { parseCatalogManifest, parseCourseSectionFile } from '../domain/catalog.schema';
 
+/** Implementazione su filesystem JSON di {@link CatalogRepositoryPort}. */
 @Injectable()
 export class JsonCatalogRepositoryAdapter implements CatalogRepositoryPort {
   private readonly catalogDir: string;
@@ -14,12 +26,23 @@ export class JsonCatalogRepositoryAdapter implements CatalogRepositoryPort {
     this.catalogDir = path.resolve(process.cwd(), 'data', 'catalog');
   }
 
+  /**
+   * Factory helper usata nei test unitari per istanziare l'adapter su una directory temporanea isolata.
+   *
+   * @param catalogDir Percorso della directory contenente `manifest.json` e `sections/`.
+   */
   static createForDirectory(catalogDir: string): JsonCatalogRepositoryAdapter {
     const adapter = new JsonCatalogRepositoryAdapter();
     (adapter as unknown as { catalogDir: string }).catalogDir = path.resolve(catalogDir);
     return adapter;
   }
 
+  /**
+   * Carica, confina e valida con Zod il manifest e i file di sezione.
+   *
+   * @returns Il {@link CourseCatalog} marcato `dataSource: 'json-catalog'`, oppure `null` se `manifest.json` manca.
+   * @throws {Error} Se viene rilevato un symlink esterno, un ID duplicato/incoerente o un JSON non conforme a Zod.
+   */
   async loadCatalog(): Promise<CourseCatalog | null> {
     if (this.cachedCatalog) {
       return this.cachedCatalog;

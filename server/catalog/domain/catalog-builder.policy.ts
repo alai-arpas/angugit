@@ -1,3 +1,11 @@
+/**
+ * @file Policy pura di costruzione del catalogo del corso a partire dall'albero GitHub.
+ * @boundedContext Catalog
+ * @layer Domain (TypeScript puro, zero I/O e zero NestJS)
+ *
+ * Riusata sia dallo script CLI `sync:catalog` sia dal fallback live di
+ * `GetCourseCatalogUseCase`, garantendo risultati identici in entrambi i flussi.
+ */
 import {
   ALLOWED_EXTENSIONS,
   extractPosixExtension,
@@ -15,7 +23,9 @@ import {
   SectionDidacticMeta,
 } from './catalog.model';
 
+/** Cartelle di build o dipendenze sempre escluse dall'albero degli snapshot. */
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.angular', '.git', 'out-tsc', 'coverage']);
+/** Lockfile esclusi per mantenere leggibile l'albero didattico. */
 const SKIP_FILES = new Set(['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']);
 
 interface MutableFolder {
@@ -32,6 +42,14 @@ function encodeRepoPath(repoPath: string): string {
     .join('/');
 }
 
+/**
+ * Seleziona lo snapshot finale di una sezione dando priorità a `preferred`,
+ * altrimenti allo snapshot con prefisso numerico maggiore (es. `36-localstorage`).
+ *
+ * @param snapshotNames Nomi delle sottocartelle presenti nella sezione.
+ * @param preferred Eventuale snapshot finale esplicito indicato nei metadati didattici.
+ * @returns Nome dello snapshot finale scelto oppure `null` se la lista è vuota.
+ */
 export function selectFinalSnapshotName(
   snapshotNames: readonly string[],
   preferred?: string
@@ -54,6 +72,12 @@ export function selectFinalSnapshotName(
   return [...snapshotNames].sort()[snapshotNames.length - 1];
 }
 
+/**
+ * Trasforma un elenco piatto di {@link RepoFileEntry} in un albero ordinato di cartelle,
+ * posizionando `src/` in cima e raggruppando i file di root sotto `"Configurazione root"`.
+ *
+ * @param files File filtrati appartenenti allo snapshot finale di una sezione.
+ */
 export function buildFolderTree(files: readonly RepoFileEntry[]): RepoFolderNode[] {
   const root: MutableFolder = {
     name: '',
@@ -125,6 +149,12 @@ export function buildFolderTree(files: readonly RepoFileEntry[]): RepoFolderNode
   return topFolders;
 }
 
+/**
+ * Seleziona fino a 6 file chiave sotto `src/` (bootstrap, routing, servizi, componenti)
+ * da mettere in evidenza nella scheda della sezione.
+ *
+ * @param files Elenco completo dei file dello snapshot finale.
+ */
 export function pickHighlightedFiles(files: readonly RepoFileEntry[]): RepoFileEntry[] {
   const priorityScore = (f: RepoFileEntry): number => {
     const p = f.relativeToSnapshot;
@@ -149,6 +179,14 @@ export function pickHighlightedFiles(files: readonly RepoFileEntry[]): RepoFileE
     .slice(0, 6);
 }
 
+/**
+ * Costruisce l'intero {@link CourseCatalog} aggregando gli snapshot finali,
+ * gli allegati in `attachments/`, gli URL GitHub diretti e i metadati didattici.
+ *
+ * @param treeItems Elementi grezzi ricevuti dalla GitHub Trees API.
+ * @param metadataBySection Dizionario dei metadati didattici indicizzati per `sectionId`.
+ * @param repositoryUrl URL base del repository GitHub originale.
+ */
 export function buildCatalogFromTree(
   treeItems: readonly CourseTreeItem[],
   metadataBySection: Readonly<Record<string, SectionDidacticMeta>>,

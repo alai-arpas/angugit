@@ -1,9 +1,23 @@
+/**
+ * @file Policy pura di validazione dei percorsi nel repository.
+ * @boundedContext Shared Kernel
+ * @layer Domain (TypeScript puro, zero I/O e zero dipendenze framework)
+ *
+ * Definisce le allowlist condivise tra i contesti `Catalog` e `Source Access`
+ * per impedire path traversal, lettura di segreti e file con estensioni non consentite.
+ */
+
+/** Directory radice esposte in sola lettura dal backend. */
 export const ALLOWED_ROOT_DIRS = ['code-snapshots', 'docs/study'] as const;
+/** Tipo unione delle directory radice consentite. */
 export type AllowedRootDir = (typeof ALLOWED_ROOT_DIRS)[number];
 
+/** Estensioni testuali consentite sia nell'indicizzazione del catalogo sia nella lettura file. */
 export const ALLOWED_EXTENSIONS = new Set(['.ts', '.html', '.css', '.scss', '.json', '.md']);
+/** Limite massimo di dimensione (512 KB) per la lettura di un singolo file sorgente. */
 export const MAX_FILE_SIZE_BYTES = 512 * 1024;
 
+/** Pattern di segmenti sempre bloccati (file nascosti, dipendenze, segreti e chiavi private). */
 const BLOCKED_SEGMENT_PATTERNS: readonly RegExp[] = [
   /^\./,
   /^node_modules$/i,
@@ -17,6 +31,7 @@ const BLOCKED_SEGMENT_PATTERNS: readonly RegExp[] = [
   /^id_rsa/i,
 ];
 
+/** Codici di errore di dominio restituiti dalla policy sui percorsi. */
 export type PathPolicyErrorCode =
   | 'INVALID_PATH'
   | 'FORBIDDEN_PATH'
@@ -24,12 +39,14 @@ export type PathPolicyErrorCode =
   | 'NOT_FOUND'
   | 'FILE_TOO_LARGE';
 
+/** Esito negativo tipizzato della validazione di un percorso. */
 export interface PathPolicyError {
   ok: false;
   code: PathPolicyErrorCode;
   message: string;
 }
 
+/** Value Object che rappresenta un percorso normalizzato e conforme alle allowlist di sicurezza. */
 export interface SafeRepoPath {
   ok: true;
   normalizedRelativePath: string;
@@ -38,14 +55,27 @@ export interface SafeRepoPath {
   extension: string;
 }
 
+/** Risultato discriminato della validazione di un percorso (`SafeRepoPath | PathPolicyError`). */
 export type PathPolicyResult = SafeRepoPath | PathPolicyError;
 
+/**
+ * Estrae l'estensione POSIX in minuscolo da un nome file (es. `app.component.ts` -> `.ts`).
+ *
+ * @param fileName Nome del file senza separatori di directory.
+ * @returns Estensione con punto iniziale oppure stringa vuota se assente o file nascosto.
+ */
 export function extractPosixExtension(fileName: string): string {
   const dotIdx = fileName.lastIndexOf('.');
   if (dotIdx <= 0) return '';
   return fileName.slice(dotIdx).toLowerCase();
 }
 
+/**
+ * Decodifica, normalizza e controlla un percorso relativo grezzo contro traversal e segmenti vietati.
+ *
+ * @param rawPath Percorso grezzo ricevuto da query string o metadati.
+ * @returns Percorso POSIX normalizzato senza `/` iniziale oppure `null` se non valido o vietato.
+ */
 export function normalizeRequestPath(rawPath: string): string | null {
   if (typeof rawPath !== 'string') return null;
   const trimmed = rawPath.trim();
@@ -79,6 +109,13 @@ export function normalizeRequestPath(rawPath: string): string | null {
   return segments.join('/');
 }
 
+/**
+ * Valida un percorso grezzo applicando normalizzazione, allowlist delle radici
+ * (`code-snapshots/`, `docs/study/`) e allowlist delle estensioni testuali.
+ *
+ * @param rawPath Percorso da verificare.
+ * @returns {@link SafeRepoPath} se valido, altrimenti {@link PathPolicyError} con codice semantico.
+ */
 export function validateSafePathPolicy(rawPath: string): PathPolicyResult {
   const normalized = normalizeRequestPath(rawPath);
   if (!normalized) {

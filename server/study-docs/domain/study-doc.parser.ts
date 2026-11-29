@@ -1,3 +1,8 @@
+/**
+ * @file Parser e regole pure per le schede di studio Markdown (`docs/study/*.md`).
+ * @boundedContext Study Docs
+ * @layer Domain (TypeScript puro, zero I/O e zero NestJS)
+ */
 import {
   RawStudyDocFile,
   StudyDocCategory,
@@ -7,6 +12,7 @@ import {
 
 const SLUG_REGEX = /^[a-z0-9-]+$/;
 
+/** Slug storici riconosciuti come `Guide Trasversali` anche in assenza del campo `category` nel front-matter. */
 const KNOWN_GUIDE_SLUGS = new Set([
   'percorso-pratico',
   'checklist-pattern',
@@ -14,10 +20,21 @@ const KNOWN_GUIDE_SLUGS = new Set([
   'architettura-nestjs-ddd',
 ]);
 
+/**
+ * Verifica che lo slug sia in formato lowercase kebab-case (`[a-z0-9-]+`),
+ * escludendo separatori di percorso, traversal e caratteri speciali.
+ *
+ * @param slug Identificativo URL della scheda (es. `architettura-nestjs-ddd`).
+ */
 export function isValidStudyDocSlug(slug: string): boolean {
   return typeof slug === 'string' && slug.length > 0 && slug.length <= 120 && SLUG_REGEX.test(slug);
 }
 
+/**
+ * Estrae le coppie chiave-valore dal blocco YAML front-matter delimitato da `---`.
+ *
+ * @param raw Contenuto completo del file Markdown.
+ */
 export function extractFrontMatter(raw: string): Record<string, string> {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(raw);
   if (!match) return {};
@@ -33,15 +50,21 @@ export function extractFrontMatter(raw: string): Record<string, string> {
   return result;
 }
 
+/** Rimuove il blocco YAML front-matter iniziale restituendo il solo corpo Markdown. */
 export function stripFrontMatter(raw: string): string {
   return raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trimStart();
 }
 
+/** Stima il tempo di lettura in minuti (minimo 2 min, ~180 parole/minuto). */
 export function estimateReadingMinutes(body: string): number {
   const words = body.split(/\s+/).filter(Boolean).length;
   return Math.max(2, Math.round(words / 180));
 }
 
+/**
+ * Trasforma un {@link RawStudyDocFile} in {@link StudyDocSummary} ricavando titolo,
+ * categoria (`Guide Trasversali` vs `Sezioni del Corso`), ordinamento e tempo di lettura.
+ */
 export function parseStudyDocSummary(file: RawStudyDocFile): StudyDocSummary {
   const meta = extractFrontMatter(file.rawContent);
   const body = stripFrontMatter(file.rawContent);
@@ -74,6 +97,7 @@ export function parseStudyDocSummary(file: RawStudyDocFile): StudyDocSummary {
   };
 }
 
+/** Costruisce il {@link StudyDocDetail} combinando i metadati del sommario e il corpo Markdown pulito. */
 export function parseStudyDocDetail(file: RawStudyDocFile): StudyDocDetail {
   const summary = parseStudyDocSummary(file);
   const content = stripFrontMatter(file.rawContent);
@@ -83,6 +107,7 @@ export function parseStudyDocDetail(file: RawStudyDocFile): StudyDocDetail {
   };
 }
 
+/** Ordina le schede di studio per `order` crescente e, a parità di ordine, alfabeticamente per titolo. */
 export function sortStudyDocSummaries(docs: readonly StudyDocSummary[]): StudyDocSummary[] {
   return [...docs].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }

@@ -1,3 +1,12 @@
+/**
+ * @file Script CLI (`npm run sync:catalog`) per sincronizzare la struttura del corso in JSON.
+ * @boundedContext Catalog
+ * @layer Infrastructure (CLI / Batch Sync)
+ *
+ * Interroga una sola volta la GitHub API (`commits/main` + `git/trees/main?recursive=1`),
+ * applica la policy pura {@link buildCatalogFromTree}, valida ogni payload con Zod e genera
+ * `data/catalog/manifest.json` più i 15 file separati `data/catalog/sections/<id>.json`.
+ */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {
@@ -21,6 +30,7 @@ import { GitHubTreeGatewayAdapter } from './github-tree-gateway.adapter';
 const FETCH_TIMEOUT_MS = 10_000;
 const COMMIT_SHA_REGEX = /^[0-9a-f]{7,40}$/i;
 
+/** Recupera e valida lo SHA dell'ultimo commit del branch `main` del repository upstream. */
 async function fetchLatestCommitSha(): Promise<string> {
   const commitUrl = new URL(
     `/repos/${UPSTREAM_REPO_OWNER}/${UPSTREAM_REPO_NAME}/commits/${UPSTREAM_REPO_BRANCH}`,
@@ -51,6 +61,13 @@ async function fetchLatestCommitSha(): Promise<string> {
   return payload.sha;
 }
 
+/**
+ * Esegue la sincronizzazione completa dei file JSON del catalogo nella directory di destinazione,
+ * rimuovendo eventuali file di sezione obsoleti.
+ *
+ * @param outputDir Directory di output (default: `<cwd>/data/catalog`).
+ * @returns Il manifest validato e il numero totale di file JSON scritti (1 manifest + N sezioni).
+ */
 export async function syncCatalogJson(
   outputDir: string = path.resolve(process.cwd(), 'data', 'catalog')
 ): Promise<{ manifest: CatalogManifest; filesWritten: number }> {

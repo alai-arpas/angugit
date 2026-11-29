@@ -1,3 +1,12 @@
+/**
+ * @file Adapter HTTP verso la GitHub Git Trees API per recuperare l'albero del corso.
+ * @boundedContext Catalog
+ * @layer Infrastructure (Adapter per {@link CourseTreeGatewayPort})
+ *
+ * Utilizzato sia dallo script CLI `npm run sync:catalog` sia come fallback automatico
+ * di {@link GetCourseCatalogUseCase}. Include cache TTL da 60 minuti, deduplicazione
+ * delle richieste concorrenti (`inflightPromise`), `redirect: 'error'` e timeout di 10s.
+ */
 import { Injectable } from '@nestjs/common';
 import {
   GITHUB_API_ORIGIN,
@@ -11,11 +20,16 @@ import { CourseTreeItem } from '../domain/catalog.model';
 const TREE_CACHE_TTL_MS = 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 10_000;
 
+/** Implementazione GitHub HTTPS di {@link CourseTreeGatewayPort}. */
 @Injectable()
 export class GitHubTreeGatewayAdapter implements CourseTreeGatewayPort {
   private cachedTree: { items: CourseTreeItem[]; expiresAt: number } | null = null;
   private inflightPromise: Promise<CourseTreeItem[]> | null = null;
 
+  /**
+   * Interroga `GET /repos/:owner/:repo/git/trees/:branch?recursive=1` sull'origine fissa
+   * `https://api.github.com`, restituendo l'albero in cache se ancora valido.
+   */
   async fetchCourseTree(): Promise<readonly CourseTreeItem[]> {
     const now = Date.now();
     if (this.cachedTree && this.cachedTree.expiresAt > now) {

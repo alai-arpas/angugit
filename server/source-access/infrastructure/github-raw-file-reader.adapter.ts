@@ -1,3 +1,11 @@
+/**
+ * @file Adapter HTTPS per leggere in sola lettura i sorgenti di `code-snapshots/` da GitHub.
+ * @boundedContext Source Access
+ * @layer Infrastructure (Adapter per {@link RemoteSourceFileReaderPort})
+ *
+ * Applica cache FIFO limitata a 200 file in memoria, `redirect: 'error'`, timeout di 10s
+ * e controllo doppio sulla dimensione massima (`Content-Length` + `byteLength <= 512 KB`).
+ */
 import { Injectable } from '@nestjs/common';
 import { MAX_FILE_SIZE_BYTES } from '../../shared/domain/safe-repo-path.policy';
 import {
@@ -10,10 +18,15 @@ import { buildSafeRawGitHubUrl } from '../domain/remote-source-url.policy';
 const MAX_FILE_CACHE_ENTRIES = 200;
 const FETCH_TIMEOUT_MS = 10_000;
 
+/** Implementazione `raw.githubusercontent.com` di {@link RemoteSourceFileReaderPort}. */
 @Injectable()
 export class GitHubRawFileReaderAdapter implements RemoteSourceFileReaderPort {
   private readonly fileCache = new Map<string, RawFileReadSuccess>();
 
+  /**
+   * Scarica il sorgente dal repository ufficiale usando {@link buildSafeRawGitHubUrl},
+   * restituendolo dalla cache in memoria se già caricato in precedenza.
+   */
   async readRemoteFile(normalizedRelativePath: string): Promise<RawFileReadResult> {
     const safeUrl = buildSafeRawGitHubUrl(normalizedRelativePath);
     if (!safeUrl.ok) {

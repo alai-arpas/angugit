@@ -1,3 +1,12 @@
+/**
+ * @file Helper di infrastruttura per il confinamento dei percorsi sul filesystem locale.
+ * @boundedContext Source Access (riutilizzato anche dall'adapter di `Study Docs`)
+ * @layer Infrastructure
+ *
+ * Combina la policy pura {@link validateSafePathPolicy} con `fs.realpathSync` e `fs.statSync`
+ * per bloccare path traversal, symlink che escono dalla radice consentita, directory non regolari
+ * e file oltre `MAX_FILE_SIZE_BYTES`.
+ */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {
@@ -6,6 +15,7 @@ import {
   validateSafePathPolicy,
 } from '../../shared/domain/safe-repo-path.policy';
 
+/** Percorso canonico verificato su disco e pronto per la lettura sicura. */
 export interface LocalConfinementSuccess {
   ok: true;
   canonicalPath: string;
@@ -15,8 +25,16 @@ export interface LocalConfinementSuccess {
   sizeBytes: number;
 }
 
+/** Risultato discriminato della risoluzione confinata su disco. */
 export type LocalConfinementResult = LocalConfinementSuccess | PathPolicyError;
 
+/**
+ * Risolve un percorso relativo dentro `repoRoot` verificando che il percorso canonico reale
+ * resti strettamente all'interno della directory consentita (`docs/study/`).
+ *
+ * @param repoRoot Directory radice del progetto (`process.cwd()`).
+ * @param rawPath Percorso relativo da risolvere e confinare.
+ */
 export function resolveSafeLocalFilePath(
   repoRoot: string,
   rawPath: string

@@ -1,3 +1,13 @@
+/**
+ * @file Metadati didattici in italiano delle 15 sezioni del corso Angular.
+ * @boundedContext Catalog
+ * @layer Domain (TypeScript puro)
+ *
+ * Arricchisce l'albero tecnico del repository GitHub con titoli, livelli,
+ * aree tematiche, concetti chiave e riferimenti alle schede di studio locali.
+ */
+
+/** Area tematica del percorso formativo Angular. */
 export type CourseTrack =
   | 'Fondamenti'
   | 'Componenti & UI'
@@ -5,6 +15,7 @@ export type CourseTrack =
   | 'Dati, Form & Routing'
   | 'Performance & Produzione';
 
+/** Descrittore didattico statico associato a una singola cartella di `code-snapshots/`. */
 export interface SectionDidacticMeta {
   id: string;
   order: number;
@@ -17,6 +28,7 @@ export interface SectionDidacticMeta {
   preferredFinalSnapshot?: string;
 }
 
+/** Dizionario indicizzato per `sectionId` (es. `02-essentials`) usato dalla policy {@link buildCatalogFromTree}. */
 export const SECTION_DIDACTIC_METADATA: Record<string, SectionDidacticMeta> = {
   '02-essentials': {
     id: '02-essentials',

@@ -1,3 +1,12 @@
+/**
+ * @file Use Case applicativo per leggere in sola lettura un file del corso o una scheda locale.
+ * @boundedContext Source Access
+ * @layer Application (Use Case)
+ *
+ * Applica prima la policy condivisa {@link validateSafePathPolicy}, poi smista:
+ * - `code-snapshots/*` -> {@link REMOTE_SOURCE_FILE_READER} (`raw.githubusercontent.com`)
+ * - `docs/study/*` -> {@link LOCAL_SOURCE_FILE_READER} (filesystem locale confinato)
+ */
 import { Inject, Injectable } from '@nestjs/common';
 import { validateSafePathPolicy } from '../../shared/domain/safe-repo-path.policy';
 import {
@@ -12,6 +21,7 @@ import {
   RemoteSourceFileReaderPort,
 } from './source-file-reader.port';
 
+/** Orchestra validazione percorso, lettura locale/remota e calcolo metadati (`language`, `lineCount`). */
 @Injectable()
 export class ReadSourceFileUseCase {
   constructor(
@@ -21,6 +31,12 @@ export class ReadSourceFileUseCase {
     private readonly remoteReader: RemoteSourceFileReaderPort
   ) {}
 
+  /**
+   * Esegue la lettura protetta del file richiesto.
+   *
+   * @param rawPath Percorso relativo ricevuto dal parametro query `path`.
+   * @returns {@link SourceAccessResult} con documento pronto per la UI o codice di errore di dominio.
+   */
   async execute(rawPath?: string): Promise<SourceAccessResult> {
     if (!rawPath || !rawPath.trim()) {
       return {
