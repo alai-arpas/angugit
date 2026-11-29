@@ -260,7 +260,7 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
             'Bundle budgets controllati in angular.json',
           ],
           x: 705,
-          y: 205,
+          y: 105,
           width: 265,
           height: 122,
           tone: 'slate',
@@ -278,6 +278,207 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
             },
           ],
         },
+        {
+          id: 'nestjs-backend',
+          kicker: 'Backend BFF · DDD',
+          label: 'Backend NestJS (DDD & Clean)',
+          summary: '3 Bounded Context, Domain TS puro, Port/Adapter & GitHub live',
+          details:
+            'Il server NestJS che alimenta Angular Learning Hub separa Presentation, Application (Use Case + Port Symbol), Domain 100% puro e Infrastructure (GitHub API + FS confinato). Fai drill-down per esplorare i 3 Bounded Context.',
+          takeaways: [
+            '3 Bounded Context autonomi: Catalog, Study Docs e Source Access',
+            'Domain 100% TypeScript puro senza import da @nestjs/*',
+            'Port astratte collegate agli adapter nei moduli NestJS',
+          ],
+          x: 705,
+          y: 315,
+          width: 265,
+          height: 132,
+          tone: 'indigo',
+          studyDocSlug: 'architettura-nestjs-ddd',
+          fileLinks: [
+            {
+              label: 'Scheda: Architettura NestJS DDD',
+              repoPath: 'docs/study/architettura-nestjs-ddd.md',
+            },
+          ],
+          drillDownGraph: {
+            id: 'nestjs-ddd-layers',
+            title: 'Drill-down: Backend NestJS in DDD & Clean Architecture',
+            subtitle:
+              'Composition Root modulare con 3 Bounded Context, Dependency Rule verso il Domain puro e adapter sostituibili.',
+            canvasWidth: 1060,
+            canvasHeight: 480,
+            nodes: [
+              {
+                id: 'nestjs-presentation',
+                kicker: 'Presentation HTTP',
+                label: 'REST Controllers',
+                summary: '/api/catalog, /api/docs, /api/files',
+                details:
+                  'Controller sottili che delegano immediatamente agli Use Case e traducono i codici di errore di dominio (INVALID_SLUG, FORBIDDEN_PATH, NOT_FOUND) in risposte HTTP pulite.',
+                takeaways: [
+                  'Zero business logic o accesso diretto a fs/fetch nei controller',
+                  'Contratti REST immutati e read-only per la SPA Angular',
+                ],
+                x: 20,
+                y: 175,
+                width: 205,
+                height: 122,
+                tone: 'crimson',
+                studyDocSlug: 'architettura-nestjs-ddd',
+                fileLinks: [
+                  {
+                    label: 'Scheda: Architettura NestJS DDD',
+                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                  },
+                ],
+              },
+              {
+                id: 'bc-catalog',
+                kicker: 'BC 1 · Application',
+                label: 'Catalog Context',
+                summary: 'GetCourseCatalogUseCase + CourseTreeGatewayPort',
+                details:
+                  'Orchestra la lettura dell’albero del repository tramite Port astratta e delega la selezione degli snapshot finali e la costruzione dell’albero file alle policy pure del dominio.',
+                takeaways: [
+                  'Cache TTL in memoria separata dal dominio puro',
+                  'Testabile con fake gateway in memoria via node:test',
+                ],
+                x: 345,
+                y: 25,
+                width: 240,
+                height: 118,
+                tone: 'indigo',
+                studyDocSlug: 'architettura-nestjs-ddd',
+                fileLinks: [
+                  {
+                    label: 'Scheda: Architettura NestJS DDD',
+                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                  },
+                ],
+              },
+              {
+                id: 'bc-study-docs',
+                kicker: 'BC 2 · Application',
+                label: 'Study Docs Context',
+                summary: 'List & GetStudyDocUseCase + StudyDocRepositoryPort',
+                details:
+                  'Valida gli slug con Value Object di dominio, legge i file Markdown locali tramite Port e applica il parser puro di front-matter YAML, categoria e tempo di lettura.',
+                takeaways: [
+                  'Nessuna eccezione HTTP nel dominio o negli use case',
+                  'Ordinamento deterministico tra Sezioni e Guide Trasversali',
+                ],
+                x: 345,
+                y: 175,
+                width: 240,
+                height: 118,
+                tone: 'indigo',
+                studyDocSlug: 'architettura-nestjs-ddd',
+                fileLinks: [
+                  {
+                    label: 'Scheda: Architettura NestJS DDD',
+                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                  },
+                ],
+              },
+              {
+                id: 'bc-source-access',
+                kicker: 'BC 3 · Application',
+                label: 'Source Access Context',
+                summary: 'ReadSourceFileUseCase + Local/Remote Reader Ports',
+                details:
+                  'Applica la policy condivisa SafeRepoPath e smista code-snapshots/ verso GitHub Raw e docs/study/ verso il lettore locale confinato.',
+                takeaways: [
+                  'Routing esplicito per radice consentita',
+                  'Blocco immediato di traversal prima di invocare qualsiasi adapter',
+                ],
+                x: 345,
+                y: 325,
+                width: 240,
+                height: 118,
+                tone: 'indigo',
+                studyDocSlug: 'architettura-nestjs-ddd',
+                fileLinks: [
+                  {
+                    label: 'Scheda: Architettura NestJS DDD',
+                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                  },
+                ],
+              },
+              {
+                id: 'nestjs-domain-kernel',
+                kicker: 'Core Puro + Shared Kernel',
+                label: 'Domain (100% TS Puro)',
+                summary: 'SafeRepoPath, CatalogBuilder, StudyDocParser, RemoteUrlPolicy',
+                details:
+                  'Cuore del backend privo di qualsiasi import da @nestjs/* o I/O. Contiene tutte le invarianti di dominio, le policy di confinamento e la costruzione sicura degli URL GitHub.',
+                takeaways: [
+                  'Zero dipendenze da framework o librerie HTTP',
+                  'Copertura unitaria completa in millisecondi con node:test',
+                ],
+                x: 705,
+                y: 55,
+                width: 330,
+                height: 145,
+                tone: 'emerald',
+                studyDocSlug: 'architettura-nestjs-ddd',
+                fileLinks: [
+                  {
+                    label: 'Scheda: Architettura NestJS DDD',
+                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                  },
+                ],
+              },
+              {
+                id: 'nestjs-infra-adapters',
+                kicker: 'Infrastructure Adapters',
+                label: 'GitHub API & FS Confinato',
+                summary: 'GitHubTreeGateway, GitHubRawReader, FsConfinedReader',
+                details:
+                  'Implementa le Port tramite provider NestJS con Symbol token: lettura remota su origini fisse (api.github.com / raw.githubusercontent.com) con cache TTL/LRU e lettura locale protetta da realpathSync.',
+                takeaways: [
+                  'Sostituibile senza toccare Domain né Use Case',
+                  'Timeout di rete, limite 512 KB e protezione symlink',
+                ],
+                x: 705,
+                y: 265,
+                width: 330,
+                height: 145,
+                tone: 'slate',
+                studyDocSlug: 'architettura-nestjs-ddd',
+                fileLinks: [
+                  {
+                    label: 'Scheda: Architettura NestJS DDD',
+                    repoPath: 'docs/study/architettura-nestjs-ddd.md',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { id: 'n1', from: 'nestjs-presentation', to: 'bc-catalog', label: 'GET /api/catalog' },
+              { id: 'n2', from: 'nestjs-presentation', to: 'bc-study-docs', label: 'GET /api/docs' },
+              { id: 'n3', from: 'nestjs-presentation', to: 'bc-source-access', label: 'GET /api/files' },
+              { id: 'n4', from: 'bc-catalog', to: 'nestjs-domain-kernel', label: 'Policy pure' },
+              { id: 'n5', from: 'bc-study-docs', to: 'nestjs-domain-kernel', label: 'Parser & Slug' },
+              { id: 'n6', from: 'bc-source-access', to: 'nestjs-domain-kernel', label: 'SafeRepoPath' },
+              {
+                id: 'n7',
+                from: 'bc-source-access',
+                to: 'nestjs-infra-adapters',
+                label: 'Symbol Ports',
+                dashed: true,
+              },
+              {
+                id: 'n8',
+                from: 'nestjs-infra-adapters',
+                to: 'nestjs-domain-kernel',
+                label: 'Dependency Rule',
+                dashed: true,
+              },
+            ],
+          },
+        },
       ],
       edges: [
         { id: 'c1', from: 'bootstrap', to: 'ui-layer', label: 'Renderizza albero' },
@@ -286,6 +487,7 @@ export const ANGULAR_DIAGRAMS: readonly DiagramDefinition[] = [
         { id: 'c4', from: 'ui-layer', to: 'perf-deploy', label: '@defer chunks' },
         { id: 'c5', from: 'state-di', to: 'perf-deploy', label: 'Zoneless perf' },
         { id: 'c6', from: 'data-routing', to: 'perf-deploy', label: 'loadChildren / SSR' },
+        { id: 'c7', from: 'data-routing', to: 'nestjs-backend', label: 'REST /api/*', dashed: true },
       ],
     },
   },

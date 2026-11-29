@@ -1,13 +1,9 @@
 import { Module } from '@nestjs/common';
-import { CatalogController } from './catalog/catalog.controller';
-import { CatalogService } from './catalog/catalog.service';
-import { DocsController } from './docs/docs.controller';
-import { DocsService } from './docs/docs.service';
-import { FilesController } from './files/files.controller';
-import { GithubCourseSourceService } from './github/github-course-source.service';
+import { CatalogModule } from './catalog/catalog.module';
+import { SourceAccessModule } from './source-access/source-access.module';
+import { StudyDocsModule } from './study-docs/study-docs.module';
 
 @Module({
-  controllers: [CatalogController, DocsController, FilesController],
-  providers: [GithubCourseSourceService, CatalogService, DocsService],
+  imports: [CatalogModule, StudyDocsModule, SourceAccessModule],
 })
 export class AppModule {}

@@ -22,7 +22,7 @@ import { StudyDocsFacade } from '../application/study-docs.facade';
             Schede di Studio, Percorso Pratico &amp; Documentazione
           </h1>
           <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            15 schede sintetiche allineate alle sezioni del repository più 3 guide trasversali. I link interni cambiano scheda, i riferimenti a <code class="font-mono text-xs">code-snapshots/</code> aprono il Source Code Drawer.
+            {{ facade.sectionDocs().length }} schede sintetiche allineate alle sezioni del corso più {{ facade.guideDocs().length }} guide trasversali. I link interni cambiano scheda, i riferimenti a <code class="font-mono text-xs">code-snapshots/</code> aprono il Source Code Drawer.
           </p>
         </div>
 
@@ -65,11 +65,12 @@ import { StudyDocsFacade } from '../application/study-docs.facade';
                         (click)="openDoc(doc.slug)"
                         [attr.aria-current]="active ? 'page' : null"
                         class="w-full text-left px-2.5 py-2 rounded-lg text-xs sm:text-[13px] transition-colors"
-                        [class]="
-                          active
-                            ? 'bg-[#EEF2FF] text-[#4338CA] font-semibold'
-                            : 'text-slate-700 hover:bg-slate-50 font-medium'
-                        "
+                        [class.bg-[#EEF2FF]]="active"
+                        [class.text-[#4338CA]]="active"
+                        [class.font-semibold]="active"
+                        [class.text-slate-700]="!active"
+                        [class.hover:bg-slate-50]="!active"
+                        [class.font-medium]="!active"
                       >
                         {{ doc.title }}
                       </button>
@@ -94,11 +95,11 @@ import { StudyDocsFacade } from '../application/study-docs.facade';
                         (click)="openDoc(doc.slug)"
                         [attr.aria-current]="active ? 'page' : null"
                         class="w-full text-left px-2.5 py-2 rounded-lg text-xs sm:text-[13px] transition-colors"
-                        [class]="
-                          active
-                            ? 'bg-[#EEF2FF] text-[#4338CA] font-semibold'
-                            : 'text-slate-700 hover:bg-slate-50'
-                        "
+                        [class.bg-[#EEF2FF]]="active"
+                        [class.text-[#4338CA]]="active"
+                        [class.font-semibold]="active"
+                        [class.text-slate-700]="!active"
+                        [class.hover:bg-slate-50]="!active"
                       >
                         {{ doc.title }}
                       </button>
