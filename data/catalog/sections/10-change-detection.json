@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "10-change-detection",
+    "order": 10,
+    "title": "Change Detection — OnPush, Signals & Zoneless",
+    "track": "Architettura & Stato",
+    "level": "Avanzato",
+    "summary": "Meccanismo di Zone.js e zone pollution, strategia ChangeDetectionStrategy.OnPush, trigger manuali con ChangeDetectorRef/AsyncPipe e transizione a Angular Zoneless tramite Signals.",
+    "keyConcepts": [
+      "Zone.js & Zone Pollution",
+      "ChangeDetectionStrategy.OnPush",
+      "Signals & Fine-Grained Reactivity",
+      "provideExperimentalZonelessChangeDetection()"
+    ],
+    "studyDocSlug": "10-change-detection",
+    "finalSnapshotName": "08-zoneless",
+    "finalSnapshotPath": "code-snapshots/10-change-detection/08-zoneless",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/10-change-detection/08-zoneless",
+    "totalSnapshotsInRepo": 8,
+    "attachmentsCount": 1,
+    "attachments": [
+      "starting-project.zip"
+    ],
+    "fileCount": 28,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 333,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 537,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/app.component.ts"
+      },
+      {
+        "name": "messages.service.ts",
+        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.service.ts",
+        "relativeToSnapshot": "src/app/messages/messages.service.ts",
+        "extension": ".ts",
+        "sizeBytes": 319,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.service.ts"
+      },
+      {
+        "name": "counter.component.ts",
+        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/counter/counter.component.ts",
+        "relativeToSnapshot": "src/app/counter/counter.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 925,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/counter/counter.component.ts"
+      },
+      {
+        "name": "info-message.component.ts",
+        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/info-message/info-message.component.ts",
+        "relativeToSnapshot": "src/app/info-message/info-message.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 525,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/info-message/info-message.component.ts"
+      },
+      {
+        "name": "messages-list.component.ts",
+        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages-list/messages-list.component.ts",
+        "relativeToSnapshot": "src/app/messages/messages-list/messages-list.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 634,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages-list/messages-list.component.ts"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "counter",
+                "relativePath": "src/app/counter",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "counter.component.css",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/counter/counter.component.css",
+                    "relativeToSnapshot": "src/app/counter/counter.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 480,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/counter/counter.component.css"
+                  },
+                  {
+                    "name": "counter.component.html",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/counter/counter.component.html",
+                    "relativeToSnapshot": "src/app/counter/counter.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 211,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/counter/counter.component.html"
+                  },
+                  {
+                    "name": "counter.component.ts",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/counter/counter.component.ts",
+                    "relativeToSnapshot": "src/app/counter/counter.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 925,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/counter/counter.component.ts"
+                  }
+                ]
+              },
+              {
+                "name": "info-message",
+                "relativePath": "src/app/info-message",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "info-message.component.css",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/info-message/info-message.component.css",
+                    "relativeToSnapshot": "src/app/info-message/info-message.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 121,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/info-message/info-message.component.css"
+                  },
+                  {
+                    "name": "info-message.component.html",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/info-message/info-message.component.html",
+                    "relativeToSnapshot": "src/app/info-message/info-message.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 101,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/info-message/info-message.component.html"
+                  },
+                  {
+                    "name": "info-message.component.ts",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/info-message/info-message.component.ts",
+                    "relativeToSnapshot": "src/app/info-message/info-message.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 525,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/info-message/info-message.component.ts"
+                  }
+                ]
+              },
+              {
+                "name": "messages",
+                "relativePath": "src/app/messages",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "messages-list",
+                    "relativePath": "src/app/messages/messages-list",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "messages-list.component.css",
+                        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages-list/messages-list.component.css",
+                        "relativeToSnapshot": "src/app/messages/messages-list/messages-list.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 252,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages-list/messages-list.component.css"
+                      },
+                      {
+                        "name": "messages-list.component.html",
+                        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages-list/messages-list.component.html",
+                        "relativeToSnapshot": "src/app/messages/messages-list/messages-list.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 137,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages-list/messages-list.component.html"
+                      },
+                      {
+                        "name": "messages-list.component.ts",
+                        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages-list/messages-list.component.ts",
+                        "relativeToSnapshot": "src/app/messages/messages-list/messages-list.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 634,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages-list/messages-list.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "new-message",
+                    "relativePath": "src/app/messages/new-message",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "new-message.component.css",
+                        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/new-message/new-message.component.css",
+                        "relativeToSnapshot": "src/app/messages/new-message/new-message.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 611,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/new-message/new-message.component.css"
+                      },
+                      {
+                        "name": "new-message.component.html",
+                        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/new-message/new-message.component.html",
+                        "relativeToSnapshot": "src/app/messages/new-message/new-message.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 280,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/new-message/new-message.component.html"
+                      },
+                      {
+                        "name": "new-message.component.ts",
+                        "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/new-message/new-message.component.ts",
+                        "relativeToSnapshot": "src/app/messages/new-message/new-message.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 799,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/new-message/new-message.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "messages.component.css",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.component.css",
+                    "relativeToSnapshot": "src/app/messages/messages.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 144,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.component.css"
+                  },
+                  {
+                    "name": "messages.component.html",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.component.html",
+                    "relativeToSnapshot": "src/app/messages/messages.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 89,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.component.html"
+                  },
+                  {
+                    "name": "messages.component.ts",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.component.ts",
+                    "relativeToSnapshot": "src/app/messages/messages.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 656,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.component.ts"
+                  },
+                  {
+                    "name": "messages.service.ts",
+                    "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.service.ts",
+                    "relativeToSnapshot": "src/app/messages/messages.service.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 319,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/messages/messages.service.ts"
+                  }
+                ]
+              },
+              {
+                "name": "app.component.css",
+                "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/app.component.css",
+                "relativeToSnapshot": "src/app/app.component.css",
+                "extension": ".css",
+                "sizeBytes": 65,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/app.component.css"
+              },
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 123,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 537,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/app/app.component.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 309,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/index.html"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 333,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 346,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2633,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1057,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1077,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 860,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/10-change-detection/08-zoneless/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/10-change-detection/08-zoneless/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

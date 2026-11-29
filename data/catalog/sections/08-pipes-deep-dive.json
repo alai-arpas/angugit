@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "08-pipes-deep-dive",
+    "order": 8,
+    "title": "Trasformare Valori con le Pipes",
+    "track": "Componenti & UI",
+    "level": "Intermedio",
+    "summary": "Implementazione di custom pipes (TemperaturePipe, SortPipe), parametri multipli, pipe pure vs impure e implicazioni prestazionali sulla Change Detection.",
+    "keyConcepts": [
+      "PipeTransform & @Pipe standalone",
+      "Parametri configurabili",
+      "Pure vs Impure Pipes",
+      "Immutabilità con SortPipe"
+    ],
+    "studyDocSlug": "08-pipes-deep-dive",
+    "finalSnapshotName": "06-finished",
+    "finalSnapshotPath": "code-snapshots/08-pipes-deep-dive/06-finished",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/08-pipes-deep-dive/06-finished",
+    "totalSnapshotsInRepo": 6,
+    "attachmentsCount": 1,
+    "attachments": [
+      "starting-project.zip"
+    ],
+    "fileCount": 13,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 194,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 924,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/app/app.component.ts"
+      },
+      {
+        "name": "sort.pipe.ts",
+        "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/app/sort.pipe.ts",
+        "relativeToSnapshot": "src/app/sort.pipe.ts",
+        "extension": ".ts",
+        "sizeBytes": 451,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/app/sort.pipe.ts"
+      },
+      {
+        "name": "temperature.pipe.ts",
+        "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/app/temperature.pipe.ts",
+        "relativeToSnapshot": "src/app/temperature.pipe.ts",
+        "extension": ".ts",
+        "sizeBytes": 951,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/app/temperature.pipe.ts"
+      },
+      {
+        "name": "app.component.html",
+        "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/app/app.component.html",
+        "relativeToSnapshot": "src/app/app.component.html",
+        "extension": ".html",
+        "sizeBytes": 920,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/app/app.component.html"
+      },
+      {
+        "name": "index.html",
+        "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/index.html",
+        "relativeToSnapshot": "src/index.html",
+        "extension": ".html",
+        "sizeBytes": 299,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/index.html"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 920,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 924,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/app/app.component.ts"
+              },
+              {
+                "name": "sort.pipe.ts",
+                "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/app/sort.pipe.ts",
+                "relativeToSnapshot": "src/app/sort.pipe.ts",
+                "extension": ".ts",
+                "sizeBytes": 451,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/app/sort.pipe.ts"
+              },
+              {
+                "name": "temperature.pipe.ts",
+                "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/app/temperature.pipe.ts",
+                "relativeToSnapshot": "src/app/temperature.pipe.ts",
+                "extension": ".ts",
+                "sizeBytes": 951,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/app/temperature.pipe.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 299,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/index.html"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 194,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 1045,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2713,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1046,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1067,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 860,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/08-pipes-deep-dive/06-finished/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/08-pipes-deep-dive/06-finished/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

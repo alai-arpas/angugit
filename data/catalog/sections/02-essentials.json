@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "02-essentials",
+    "order": 2,
+    "title": "Angular Essentials — Standalone, Componenti & Signals",
+    "track": "Fondamenti",
+    "level": "Base",
+    "summary": "Costruzione dell’app EasyTrack con componenti standalone, data binding, Input/Output, @for/@if, proiezione ng-content, pipe, servizi con inject() e persistenza su localStorage.",
+    "keyConcepts": [
+      "Standalone Components",
+      "Property & Event Binding",
+      "Signals & computed()",
+      "Input / Output & Two-Way Binding",
+      "Control Flow @for / @if",
+      "Servizi & inject()"
+    ],
+    "studyDocSlug": "02-essentials",
+    "finalSnapshotName": "36-localstorage",
+    "finalSnapshotPath": "code-snapshots/02-essentials/36-localstorage",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/02-essentials/36-localstorage",
+    "totalSnapshotsInRepo": 36,
+    "attachmentsCount": 14,
+    "attachments": [
+      "01-starting-project.zip",
+      "app.component.css",
+      "dummy-tasks.ts",
+      "dummy-users.ts",
+      "header.component.css",
+      "index.html",
+      "new-task.component.css",
+      "new-task.component.html",
+      "styles.css",
+      "task-management-logo.png",
+      "task.component.css",
+      "tasks.component.css",
+      "user.component.css",
+      "users.zip"
+    ],
+    "fileCount": 34,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 191,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 711,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/app.component.ts"
+      },
+      {
+        "name": "tasks.service.ts",
+        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.service.ts",
+        "relativeToSnapshot": "src/app/tasks/tasks.service.ts",
+        "extension": ".ts",
+        "sizeBytes": 1519,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.service.ts"
+      },
+      {
+        "name": "header.component.ts",
+        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/header/header.component.ts",
+        "relativeToSnapshot": "src/app/header/header.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 217,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/header/header.component.ts"
+      },
+      {
+        "name": "card.component.ts",
+        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/shared/card/card.component.ts",
+        "relativeToSnapshot": "src/app/shared/card/card.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 226,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/shared/card/card.component.ts"
+      },
+      {
+        "name": "new-task.component.ts",
+        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/new-task/new-task.component.ts",
+        "relativeToSnapshot": "src/app/tasks/new-task/new-task.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 906,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/new-task/new-task.component.ts"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "header",
+                "relativePath": "src/app/header",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "header.component.css",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/header/header.component.css",
+                    "relativeToSnapshot": "src/app/header/header.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 714,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/header/header.component.css"
+                  },
+                  {
+                    "name": "header.component.html",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/header/header.component.html",
+                    "relativeToSnapshot": "src/app/header/header.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 185,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/header/header.component.html"
+                  },
+                  {
+                    "name": "header.component.ts",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/header/header.component.ts",
+                    "relativeToSnapshot": "src/app/header/header.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 217,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/header/header.component.ts"
+                  }
+                ]
+              },
+              {
+                "name": "shared",
+                "relativePath": "src/app/shared",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "card",
+                    "relativePath": "src/app/shared/card",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "card.component.css",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/shared/card/card.component.css",
+                        "relativeToSnapshot": "src/app/shared/card/card.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 94,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/shared/card/card.component.css"
+                      },
+                      {
+                        "name": "card.component.html",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/shared/card/card.component.html",
+                        "relativeToSnapshot": "src/app/shared/card/card.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 30,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/shared/card/card.component.html"
+                      },
+                      {
+                        "name": "card.component.ts",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/shared/card/card.component.ts",
+                        "relativeToSnapshot": "src/app/shared/card/card.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 226,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/shared/card/card.component.ts"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "tasks",
+                "relativePath": "src/app/tasks",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "new-task",
+                    "relativePath": "src/app/tasks/new-task",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "new-task.component.css",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/new-task/new-task.component.css",
+                        "relativeToSnapshot": "src/app/tasks/new-task/new-task.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 1322,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/new-task/new-task.component.css"
+                      },
+                      {
+                        "name": "new-task.component.html",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/new-task/new-task.component.html",
+                        "relativeToSnapshot": "src/app/tasks/new-task/new-task.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 717,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/new-task/new-task.component.html"
+                      },
+                      {
+                        "name": "new-task.component.ts",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/new-task/new-task.component.ts",
+                        "relativeToSnapshot": "src/app/tasks/new-task/new-task.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 906,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/new-task/new-task.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "task",
+                    "relativePath": "src/app/tasks/task",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "task.component.css",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/task/task.component.css",
+                        "relativeToSnapshot": "src/app/tasks/task/task.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 559,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/task/task.component.css"
+                      },
+                      {
+                        "name": "task.component.html",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/task/task.component.html",
+                        "relativeToSnapshot": "src/app/tasks/task/task.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 254,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/task/task.component.html"
+                      },
+                      {
+                        "name": "task.component.ts",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/task/task.component.ts",
+                        "relativeToSnapshot": "src/app/tasks/task/task.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 636,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/task/task.component.ts"
+                      },
+                      {
+                        "name": "task.model.ts",
+                        "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/task/task.model.ts",
+                        "relativeToSnapshot": "src/app/tasks/task/task.model.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 199,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/task/task.model.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "tasks.component.css",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.component.css",
+                    "relativeToSnapshot": "src/app/tasks/tasks.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 848,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.component.css"
+                  },
+                  {
+                    "name": "tasks.component.html",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.component.html",
+                    "relativeToSnapshot": "src/app/tasks/tasks.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 392,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.component.html"
+                  },
+                  {
+                    "name": "tasks.component.ts",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.component.ts",
+                    "relativeToSnapshot": "src/app/tasks/tasks.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 808,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.component.ts"
+                  },
+                  {
+                    "name": "tasks.service.ts",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.service.ts",
+                    "relativeToSnapshot": "src/app/tasks/tasks.service.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 1519,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/tasks/tasks.service.ts"
+                  }
+                ]
+              },
+              {
+                "name": "user",
+                "relativePath": "src/app/user",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "user.component.css",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/user/user.component.css",
+                    "relativeToSnapshot": "src/app/user/user.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 530,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/user/user.component.css"
+                  },
+                  {
+                    "name": "user.component.html",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/user/user.component.html",
+                    "relativeToSnapshot": "src/app/user/user.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 178,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/user/user.component.html"
+                  },
+                  {
+                    "name": "user.component.ts",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/user/user.component.ts",
+                    "relativeToSnapshot": "src/app/user/user.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 653,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/user/user.component.ts"
+                  },
+                  {
+                    "name": "user.model.ts",
+                    "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/user/user.model.ts",
+                    "relativeToSnapshot": "src/app/user/user.model.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 74,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/user/user.model.ts"
+                  }
+                ]
+              },
+              {
+                "name": "app.component.css",
+                "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/app.component.css",
+                "relativeToSnapshot": "src/app/app.component.css",
+                "extension": ".css",
+                "sizeBytes": 532,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/app.component.css"
+              },
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 406,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 711,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/app.component.ts"
+              },
+              {
+                "name": "dummy-users.ts",
+                "repoPath": "code-snapshots/02-essentials/36-localstorage/src/app/dummy-users.ts",
+                "relativeToSnapshot": "src/app/dummy-users.ts",
+                "extension": ".ts",
+                "sizeBytes": 490,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/app/dummy-users.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 593,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/index.html"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 191,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 316,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2612,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1041,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1064,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 903,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/02-essentials/36-localstorage/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/02-essentials/36-localstorage/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -8,4 +8,5 @@ Questo repository **non duplica** i file di `code-snapshots/` o `attachments/`. 
 
 - [alai-arpas/angular-complete-guide-course-resources (`main`)](https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main)
 
+La struttura degli snapshot finali (solo metadati e alberi file, validati con Zod) è salvata in `data/catalog/manifest.json` e `data/catalog/sections/*.json` (15 file separati) ed è aggiornabile con `npm run sync:catalog`.
 Le schede di studio in italiano risiedono localmente in `docs/study/`.

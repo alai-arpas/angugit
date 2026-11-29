@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "06-cmp-deep-dive",
+    "order": 6,
+    "title": "Components & Templates — Deep Dive",
+    "track": "Componenti & UI",
+    "level": "Intermedio",
+    "summary": "Proiezione multi-slot, ViewEncapsulation, host bindings, ViewChild/ContentChild, lifecycle hooks, DestroyRef, afterRender, effect() e custom two-way binding con model().",
+    "keyConcepts": [
+      "ng-content multi-slot & ngProjectAs",
+      "Host Elements & ViewEncapsulation",
+      "viewChild() / contentChild() Signals",
+      "Lifecycle & DestroyRef",
+      "effect() & Custom model() Binding"
+    ],
+    "studyDocSlug": "06-cmp-deep-dive",
+    "finalSnapshotName": "21-custom-2w-binding-model-fn",
+    "finalSnapshotPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn",
+    "totalSnapshotsInRepo": 23,
+    "attachmentsCount": 6,
+    "attachments": [
+      "cmp-style-files",
+      "custom-2w-binding-starting-project.zip",
+      "lifecycle-deep-dive-start.zip",
+      "starting-project.zip",
+      "ticket.component.css",
+      "ticket.component.html"
+    ],
+    "fileCount": 14,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 191,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 372,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/app.component.ts"
+      },
+      {
+        "name": "rect.component.ts",
+        "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.ts",
+        "relativeToSnapshot": "src/app/rect/rect.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 613,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.ts"
+      },
+      {
+        "name": "app.component.html",
+        "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/app.component.html",
+        "relativeToSnapshot": "src/app/app.component.html",
+        "extension": ".html",
+        "sizeBytes": 272,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/app.component.html"
+      },
+      {
+        "name": "rect.component.html",
+        "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.html",
+        "relativeToSnapshot": "src/app/rect/rect.component.html",
+        "extension": ".html",
+        "sizeBytes": 125,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.html"
+      },
+      {
+        "name": "rect.component.css",
+        "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.css",
+        "relativeToSnapshot": "src/app/rect/rect.component.css",
+        "extension": ".css",
+        "sizeBytes": 57,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.css"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "rect",
+                "relativePath": "src/app/rect",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "rect.component.css",
+                    "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.css",
+                    "relativeToSnapshot": "src/app/rect/rect.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 57,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.css"
+                  },
+                  {
+                    "name": "rect.component.html",
+                    "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.html",
+                    "relativeToSnapshot": "src/app/rect/rect.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 125,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.html"
+                  },
+                  {
+                    "name": "rect.component.ts",
+                    "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.ts",
+                    "relativeToSnapshot": "src/app/rect/rect.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 613,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/rect/rect.component.ts"
+                  }
+                ]
+              },
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 272,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 372,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/app/app.component.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 297,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/index.html"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 191,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 517,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2703,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1044,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1065,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 860,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/06-cmp-deep-dive/21-custom-2w-binding-model-fn/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -3,30 +3,41 @@ import { UPSTREAM_REPO_URL } from '../../source-access/domain/remote-source-url.
 import { buildCatalogFromTree } from '../domain/catalog-builder.policy';
 import { SECTION_DIDACTIC_METADATA } from '../domain/catalog.metadata';
 import { CourseCatalog } from '../domain/catalog.model';
+import { CATALOG_REPOSITORY, CatalogRepositoryPort } from './catalog-repository.port';
 import { COURSE_TREE_GATEWAY, CourseTreeGatewayPort } from './course-tree.port';
 
-const CATALOG_CACHE_TTL_MS = 60 * 60 * 1000;
+const LIVE_FALLBACK_CACHE_TTL_MS = 60 * 60 * 1000;
 
 @Injectable()
 export class GetCourseCatalogUseCase {
-  private cachedCatalog: { data: CourseCatalog; expiresAt: number } | null = null;
+  private cachedFallback: { data: CourseCatalog; expiresAt: number } | null = null;
 
   constructor(
+    @Inject(CATALOG_REPOSITORY)
+    private readonly catalogRepository: CatalogRepositoryPort,
     @Inject(COURSE_TREE_GATEWAY)
     private readonly courseTreeGateway: CourseTreeGatewayPort
   ) {}
 
   async execute(): Promise<CourseCatalog> {
-    if (this.cachedCatalog && this.cachedCatalog.expiresAt > Date.now()) {
-      return this.cachedCatalog.data;
+    const localCatalog = await this.catalogRepository.loadCatalog();
+    if (localCatalog) {
+      return localCatalog;
+    }
+
+    if (this.cachedFallback && this.cachedFallback.expiresAt > Date.now()) {
+      return this.cachedFallback.data;
     }
 
     const treeItems = await this.courseTreeGateway.fetchCourseTree();
-    const catalog = buildCatalogFromTree(treeItems, SECTION_DIDACTIC_METADATA, UPSTREAM_REPO_URL);
-    this.cachedCatalog = {
-      data: catalog,
-      expiresAt: Date.now() + CATALOG_CACHE_TTL_MS,
+    const liveCatalog: CourseCatalog = {
+      ...buildCatalogFromTree(treeItems, SECTION_DIDACTIC_METADATA, UPSTREAM_REPO_URL),
+      dataSource: 'github-live',
     };
-    return catalog;
+    this.cachedFallback = {
+      data: liveCatalog,
+      expiresAt: Date.now() + LIVE_FALLBACK_CACHE_TTL_MS,
+    };
+    return liveCatalog;
   }
 }

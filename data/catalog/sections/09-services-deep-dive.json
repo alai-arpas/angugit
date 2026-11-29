@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "09-services-deep-dive",
+    "order": 9,
+    "title": "Services & Dependency Injection Gerarchica",
+    "track": "Architettura & Stato",
+    "level": "Intermedio",
+    "summary": "Albero degli injector (Root, Environment, Element), registrazione con providedIn vs providers locali, InjectionToken personalizzati e iniezione di valori non-classe.",
+    "keyConcepts": [
+      "Root vs Element Injector",
+      "Resolution Modifiers & Gerarchia",
+      "InjectionToken personalizzati",
+      "Servizi che iniettano altri servizi"
+    ],
+    "studyDocSlug": "09-services-deep-dive",
+    "finalSnapshotName": "06-finished",
+    "finalSnapshotPath": "code-snapshots/09-services-deep-dive/06-finished",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/09-services-deep-dive/06-finished",
+    "totalSnapshotsInRepo": 8,
+    "attachmentsCount": 1,
+    "attachments": [
+      "starting-project.zip"
+    ],
+    "fileCount": 25,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 552,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 349,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/app.component.ts"
+      },
+      {
+        "name": "logging.service.ts",
+        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/logging.service.ts",
+        "relativeToSnapshot": "src/app/logging.service.ts",
+        "extension": ".ts",
+        "sizeBytes": 247,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/logging.service.ts"
+      },
+      {
+        "name": "tasks.service.ts",
+        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks.service.ts",
+        "relativeToSnapshot": "src/app/tasks/tasks.service.ts",
+        "extension": ".ts",
+        "sizeBytes": 961,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks.service.ts"
+      },
+      {
+        "name": "new-task.component.ts",
+        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/new-task/new-task.component.ts",
+        "relativeToSnapshot": "src/app/tasks/new-task/new-task.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 730,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/new-task/new-task.component.ts"
+      },
+      {
+        "name": "task-item.component.ts",
+        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/task-item/task-item.component.ts",
+        "relativeToSnapshot": "src/app/tasks/tasks-list/task-item/task-item.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 1274,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/task-item/task-item.component.ts"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "tasks",
+                "relativePath": "src/app/tasks",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "new-task",
+                    "relativePath": "src/app/tasks/new-task",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "new-task.component.css",
+                        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/new-task/new-task.component.css",
+                        "relativeToSnapshot": "src/app/tasks/new-task/new-task.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 699,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/new-task/new-task.component.css"
+                      },
+                      {
+                        "name": "new-task.component.html",
+                        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/new-task/new-task.component.html",
+                        "relativeToSnapshot": "src/app/tasks/new-task/new-task.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 376,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/new-task/new-task.component.html"
+                      },
+                      {
+                        "name": "new-task.component.ts",
+                        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/new-task/new-task.component.ts",
+                        "relativeToSnapshot": "src/app/tasks/new-task/new-task.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 730,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/new-task/new-task.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "tasks-list",
+                    "relativePath": "src/app/tasks/tasks-list",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "task-item",
+                        "relativePath": "src/app/tasks/tasks-list/task-item",
+                        "kind": "folder",
+                        "children": [
+                          {
+                            "name": "task-item.component.css",
+                            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/task-item/task-item.component.css",
+                            "relativeToSnapshot": "src/app/tasks/tasks-list/task-item/task-item.component.css",
+                            "extension": ".css",
+                            "sizeBytes": 1337,
+                            "kind": "file",
+                            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/task-item/task-item.component.css"
+                          },
+                          {
+                            "name": "task-item.component.html",
+                            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/task-item/task-item.component.html",
+                            "relativeToSnapshot": "src/app/tasks/tasks-list/task-item/task-item.component.html",
+                            "extension": ".html",
+                            "sizeBytes": 707,
+                            "kind": "file",
+                            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/task-item/task-item.component.html"
+                          },
+                          {
+                            "name": "task-item.component.ts",
+                            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/task-item/task-item.component.ts",
+                            "relativeToSnapshot": "src/app/tasks/tasks-list/task-item/task-item.component.ts",
+                            "extension": ".ts",
+                            "sizeBytes": 1274,
+                            "kind": "file",
+                            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/task-item/task-item.component.ts"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tasks-list.component.css",
+                        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/tasks-list.component.css",
+                        "relativeToSnapshot": "src/app/tasks/tasks-list/tasks-list.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 586,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/tasks-list.component.css"
+                      },
+                      {
+                        "name": "tasks-list.component.html",
+                        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/tasks-list.component.html",
+                        "relativeToSnapshot": "src/app/tasks/tasks-list/tasks-list.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 423,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/tasks-list.component.html"
+                      },
+                      {
+                        "name": "tasks-list.component.ts",
+                        "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/tasks-list.component.ts",
+                        "relativeToSnapshot": "src/app/tasks/tasks-list/tasks-list.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 1300,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks-list/tasks-list.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "task.model.ts",
+                    "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/task.model.ts",
+                    "relativeToSnapshot": "src/app/tasks/task.model.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 852,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/task.model.ts"
+                  },
+                  {
+                    "name": "tasks.component.html",
+                    "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks.component.html",
+                    "relativeToSnapshot": "src/app/tasks/tasks.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 36,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks.component.html"
+                  },
+                  {
+                    "name": "tasks.component.ts",
+                    "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks.component.ts",
+                    "relativeToSnapshot": "src/app/tasks/tasks.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 449,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks.component.ts"
+                  },
+                  {
+                    "name": "tasks.service.ts",
+                    "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks.service.ts",
+                    "relativeToSnapshot": "src/app/tasks/tasks.service.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 961,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/tasks/tasks.service.ts"
+                  }
+                ]
+              },
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 37,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 349,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/app.component.ts"
+              },
+              {
+                "name": "logging.service.ts",
+                "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/app/logging.service.ts",
+                "relativeToSnapshot": "src/app/logging.service.ts",
+                "extension": ".ts",
+                "sizeBytes": 247,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/app/logging.service.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 302,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/index.html"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 552,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 346,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2728,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1049,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1070,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 860,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/09-services-deep-dive/06-finished/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/09-services-deep-dive/06-finished/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

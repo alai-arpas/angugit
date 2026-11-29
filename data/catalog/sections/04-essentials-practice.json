@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "04-essentials-practice",
+    "order": 4,
+    "title": "Pratica Guidata — Investment Calculator",
+    "track": "Fondamenti",
+    "level": "Base",
+    "summary": "Progetto pratico completo: calcolatore di investimenti reattivo con form, servizio di calcolo tipizzato, signals condivisi, pipe valuta e confronto con versione a moduli.",
+    "keyConcepts": [
+      "Architettura multi-componente",
+      "Modelli TypeScript dedicati",
+      "Stato reattivo con Signals nei servizi",
+      "Formattazione con CurrencyPipe"
+    ],
+    "studyDocSlug": "04-essentials-practice",
+    "finalSnapshotName": "15-migrating-to-modules",
+    "finalSnapshotPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/04-essentials-practice/15-migrating-to-modules",
+    "totalSnapshotsInRepo": 15,
+    "attachmentsCount": 4,
+    "attachments": [
+      "01-starting-project.zip",
+      "header.component.css",
+      "investment-results.component.css",
+      "user-input.component.css"
+    ],
+    "fileCount": 25,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 177,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 151,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.component.ts"
+      },
+      {
+        "name": "investment.service.ts",
+        "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment.service.ts",
+        "relativeToSnapshot": "src/app/investment.service.ts",
+        "extension": ".ts",
+        "sizeBytes": 1269,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment.service.ts"
+      },
+      {
+        "name": "app.module.ts",
+        "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.module.ts",
+        "relativeToSnapshot": "src/app/app.module.ts",
+        "extension": ".ts",
+        "sizeBytes": 582,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.module.ts"
+      },
+      {
+        "name": "header.component.ts",
+        "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/header/header.component.ts",
+        "relativeToSnapshot": "src/app/header/header.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 198,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/header/header.component.ts"
+      },
+      {
+        "name": "investment-results.component.ts",
+        "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-results/investment-results.component.ts",
+        "relativeToSnapshot": "src/app/investment-results/investment-results.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 447,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-results/investment-results.component.ts"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "header",
+                "relativePath": "src/app/header",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "header.component.css",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/header/header.component.css",
+                    "relativeToSnapshot": "src/app/header/header.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 193,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/header/header.component.css"
+                  },
+                  {
+                    "name": "header.component.html",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/header/header.component.html",
+                    "relativeToSnapshot": "src/app/header/header.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 117,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/header/header.component.html"
+                  },
+                  {
+                    "name": "header.component.ts",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/header/header.component.ts",
+                    "relativeToSnapshot": "src/app/header/header.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 198,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/header/header.component.ts"
+                  }
+                ]
+              },
+              {
+                "name": "investment-results",
+                "relativePath": "src/app/investment-results",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "investment-results.component.css",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-results/investment-results.component.css",
+                    "relativeToSnapshot": "src/app/investment-results/investment-results.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 296,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-results/investment-results.component.css"
+                  },
+                  {
+                    "name": "investment-results.component.html",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-results/investment-results.component.html",
+                    "relativeToSnapshot": "src/app/investment-results/investment-results.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 708,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-results/investment-results.component.html"
+                  },
+                  {
+                    "name": "investment-results.component.ts",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-results/investment-results.component.ts",
+                    "relativeToSnapshot": "src/app/investment-results/investment-results.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 447,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-results/investment-results.component.ts"
+                  }
+                ]
+              },
+              {
+                "name": "user-input",
+                "relativePath": "src/app/user-input",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "user-input.component.css",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/user-input/user-input.component.css",
+                    "relativeToSnapshot": "src/app/user-input/user-input.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 898,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/user-input/user-input.component.css"
+                  },
+                  {
+                    "name": "user-input.component.html",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/user-input/user-input.component.html",
+                    "relativeToSnapshot": "src/app/user-input/user-input.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 1044,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/user-input/user-input.component.html"
+                  },
+                  {
+                    "name": "user-input.component.ts",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/user-input/user-input.component.ts",
+                    "relativeToSnapshot": "src/app/user-input/user-input.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 961,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/user-input/user-input.component.ts"
+                  },
+                  {
+                    "name": "user-input.module.ts",
+                    "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/user-input/user-input.module.ts",
+                    "relativeToSnapshot": "src/app/user-input/user-input.module.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 294,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/user-input/user-input.module.ts"
+                  }
+                ]
+              },
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 61,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 151,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.component.ts"
+              },
+              {
+                "name": "app.module.ts",
+                "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.module.ts",
+                "relativeToSnapshot": "src/app/app.module.ts",
+                "extension": ".ts",
+                "sizeBytes": 582,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/app.module.ts"
+              },
+              {
+                "name": "investment-input.model.ts",
+                "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-input.model.ts",
+                "relativeToSnapshot": "src/app/investment-input.model.ts",
+                "extension": ".ts",
+                "sizeBytes": 296,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment-input.model.ts"
+              },
+              {
+                "name": "investment.service.ts",
+                "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment.service.ts",
+                "relativeToSnapshot": "src/app/investment.service.ts",
+                "extension": ".ts",
+                "sizeBytes": 1269,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/app/investment.service.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 307,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/index.html"
+          },
+          {
+            "name": "investment-results.ts",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/investment-results.ts",
+            "relativeToSnapshot": "src/investment-results.ts",
+            "extension": ".ts",
+            "sizeBytes": 859,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/investment-results.ts"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 177,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 426,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2733,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1050,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1072,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 860,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/04-essentials-practice/15-migrating-to-modules/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/04-essentials-practice/15-migrating-to-modules/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

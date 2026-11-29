@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "15-lazy-loading",
+    "order": 15,
+    "title": "Code Splitting, Lazy Loading & @defer",
+    "track": "Performance & Produzione",
+    "level": "Avanzato",
+    "summary": "Riduzione del bundle iniziale con loadComponent / loadChildren a livello di rotta e caricamento differito dichiarativo nel template tramite blocchi @defer, @placeholder e @loading.",
+    "keyConcepts": [
+      "Route-level Lazy Loading",
+      "loadComponent() & loadChildren()",
+      "Deferrable Views (@defer)",
+      "Trigger on viewport / on interaction"
+    ],
+    "studyDocSlug": "15-lazy-loading",
+    "finalSnapshotName": "06-deferrable-views-finished",
+    "finalSnapshotPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished",
+    "totalSnapshotsInRepo": 6,
+    "attachmentsCount": 2,
+    "attachments": [
+      "deferrable-views-starting-project.zip",
+      "starting-project.zip"
+    ],
+    "fileCount": 18,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 194,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 303,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.ts"
+      },
+      {
+        "name": "offer-preview.component.ts",
+        "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.ts",
+        "relativeToSnapshot": "src/app/offer-preview/offer-preview.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 803,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.ts"
+      },
+      {
+        "name": "welcome.component.ts",
+        "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/welcome/welcome.component.ts",
+        "relativeToSnapshot": "src/app/welcome/welcome.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 341,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/welcome/welcome.component.ts"
+      },
+      {
+        "name": "app.component.html",
+        "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.html",
+        "relativeToSnapshot": "src/app/app.component.html",
+        "extension": ".html",
+        "sizeBytes": 189,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.html"
+      },
+      {
+        "name": "offer-preview.component.html",
+        "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.html",
+        "relativeToSnapshot": "src/app/offer-preview/offer-preview.component.html",
+        "extension": ".html",
+        "sizeBytes": 448,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.html"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "offer-preview",
+                "relativePath": "src/app/offer-preview",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "offer-preview.component.css",
+                    "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.css",
+                    "relativeToSnapshot": "src/app/offer-preview/offer-preview.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 1042,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.css"
+                  },
+                  {
+                    "name": "offer-preview.component.html",
+                    "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.html",
+                    "relativeToSnapshot": "src/app/offer-preview/offer-preview.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 448,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.html"
+                  },
+                  {
+                    "name": "offer-preview.component.ts",
+                    "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.ts",
+                    "relativeToSnapshot": "src/app/offer-preview/offer-preview.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 803,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/offer-preview/offer-preview.component.ts"
+                  }
+                ]
+              },
+              {
+                "name": "welcome",
+                "relativePath": "src/app/welcome",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "welcome.component.css",
+                    "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/welcome/welcome.component.css",
+                    "relativeToSnapshot": "src/app/welcome/welcome.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 570,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/welcome/welcome.component.css"
+                  },
+                  {
+                    "name": "welcome.component.html",
+                    "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/welcome/welcome.component.html",
+                    "relativeToSnapshot": "src/app/welcome/welcome.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 1580,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/welcome/welcome.component.html"
+                  },
+                  {
+                    "name": "welcome.component.ts",
+                    "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/welcome/welcome.component.ts",
+                    "relativeToSnapshot": "src/app/welcome/welcome.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 341,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/welcome/welcome.component.ts"
+                  }
+                ]
+              },
+              {
+                "name": "app.component.css",
+                "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.css",
+                "relativeToSnapshot": "src/app/app.component.css",
+                "extension": ".css",
+                "sizeBytes": 437,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.css"
+              },
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 189,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 303,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app/app.component.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 303,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/index.html"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 194,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 415,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2663,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1036,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1059,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 860,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/15-lazy-loading/06-deferrable-views-finished/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/15-lazy-loading/06-deferrable-views-finished/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

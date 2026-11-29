@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "12-http",
+    "order": 12,
+    "title": "HTTP Requests, Gestione Errori & Interceptors",
+    "track": "Dati, Form & Routing",
+    "level": "Intermedio",
+    "summary": "Integrazione con backend REST tramite provideHttpClient(), richieste GET/PUT/DELETE, stati di caricamento, optimistic updates con rollback, error service centralizzato e HttpInterceptorFn.",
+    "keyConcepts": [
+      "provideHttpClient(withInterceptors(...))",
+      "Optimistic Updates & Rollback",
+      "Gestione errori centralizzata",
+      "Functional HTTP Interceptors"
+    ],
+    "studyDocSlug": "12-http",
+    "finalSnapshotName": "12-interceptors",
+    "finalSnapshotPath": "code-snapshots/12-http/12-interceptors",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/12-http/12-interceptors",
+    "totalSnapshotsInRepo": 13,
+    "attachmentsCount": 2,
+    "attachments": [
+      "shared.zip",
+      "starting-project.zip"
+    ],
+    "fileCount": 36,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/12-http/12-interceptors/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 943,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 703,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/app.component.ts"
+      },
+      {
+        "name": "places.service.ts",
+        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places.service.ts",
+        "relativeToSnapshot": "src/app/places/places.service.ts",
+        "extension": ".ts",
+        "sizeBytes": 2470,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places.service.ts"
+      },
+      {
+        "name": "error.service.ts",
+        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/shared/error.service.ts",
+        "relativeToSnapshot": "src/app/shared/error.service.ts",
+        "extension": ".ts",
+        "sizeBytes": 328,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/shared/error.service.ts"
+      },
+      {
+        "name": "available-places.component.ts",
+        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/available-places/available-places.component.ts",
+        "relativeToSnapshot": "src/app/places/available-places/available-places.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 1581,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/available-places/available-places.component.ts"
+      },
+      {
+        "name": "places-container.component.ts",
+        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places-container/places-container.component.ts",
+        "relativeToSnapshot": "src/app/places/places-container/places-container.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 315,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places-container/places-container.component.ts"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "places",
+                "relativePath": "src/app/places",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "available-places",
+                    "relativePath": "src/app/places/available-places",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "available-places.component.css",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/available-places/available-places.component.css",
+                        "relativeToSnapshot": "src/app/places/available-places/available-places.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 41,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/available-places/available-places.component.css"
+                      },
+                      {
+                        "name": "available-places.component.html",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/available-places/available-places.component.html",
+                        "relativeToSnapshot": "src/app/places/available-places/available-places.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 459,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/available-places/available-places.component.html"
+                      },
+                      {
+                        "name": "available-places.component.ts",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/available-places/available-places.component.ts",
+                        "relativeToSnapshot": "src/app/places/available-places/available-places.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 1581,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/available-places/available-places.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "places-container",
+                    "relativePath": "src/app/places/places-container",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "places-container.component.css",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places-container/places-container.component.css",
+                        "relativeToSnapshot": "src/app/places/places-container/places-container.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 286,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places-container/places-container.component.css"
+                      },
+                      {
+                        "name": "places-container.component.html",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places-container/places-container.component.html",
+                        "relativeToSnapshot": "src/app/places/places-container/places-container.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 63,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places-container/places-container.component.html"
+                      },
+                      {
+                        "name": "places-container.component.ts",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places-container/places-container.component.ts",
+                        "relativeToSnapshot": "src/app/places/places-container/places-container.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 315,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places-container/places-container.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "user-places",
+                    "relativePath": "src/app/places/user-places",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "user-places.component.css",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/user-places/user-places.component.css",
+                        "relativeToSnapshot": "src/app/places/user-places/user-places.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 41,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/user-places/user-places.component.css"
+                      },
+                      {
+                        "name": "user-places.component.html",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/user-places/user-places.component.html",
+                        "relativeToSnapshot": "src/app/places/user-places/user-places.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 461,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/user-places/user-places.component.html"
+                      },
+                      {
+                        "name": "user-places.component.ts",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/user-places/user-places.component.ts",
+                        "relativeToSnapshot": "src/app/places/user-places/user-places.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 1442,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/user-places/user-places.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "place.model.ts",
+                    "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/place.model.ts",
+                    "relativeToSnapshot": "src/app/places/place.model.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 138,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/place.model.ts"
+                  },
+                  {
+                    "name": "places.component.css",
+                    "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places.component.css",
+                    "relativeToSnapshot": "src/app/places/places.component.css",
+                    "extension": ".css",
+                    "sizeBytes": 1295,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places.component.css"
+                  },
+                  {
+                    "name": "places.component.html",
+                    "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places.component.html",
+                    "relativeToSnapshot": "src/app/places/places.component.html",
+                    "extension": ".html",
+                    "sizeBytes": 314,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places.component.html"
+                  },
+                  {
+                    "name": "places.component.ts",
+                    "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places.component.ts",
+                    "relativeToSnapshot": "src/app/places/places.component.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 431,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places.component.ts"
+                  },
+                  {
+                    "name": "places.service.ts",
+                    "repoPath": "code-snapshots/12-http/12-interceptors/src/app/places/places.service.ts",
+                    "relativeToSnapshot": "src/app/places/places.service.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 2470,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/places/places.service.ts"
+                  }
+                ]
+              },
+              {
+                "name": "shared",
+                "relativePath": "src/app/shared",
+                "kind": "folder",
+                "children": [
+                  {
+                    "name": "modal",
+                    "relativePath": "src/app/shared/modal",
+                    "kind": "folder",
+                    "children": [
+                      {
+                        "name": "error-modal",
+                        "relativePath": "src/app/shared/modal/error-modal",
+                        "kind": "folder",
+                        "children": [
+                          {
+                            "name": "error-modal.component.css",
+                            "repoPath": "code-snapshots/12-http/12-interceptors/src/app/shared/modal/error-modal/error-modal.component.css",
+                            "relativeToSnapshot": "src/app/shared/modal/error-modal/error-modal.component.css",
+                            "extension": ".css",
+                            "sizeBytes": 518,
+                            "kind": "file",
+                            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/shared/modal/error-modal/error-modal.component.css"
+                          },
+                          {
+                            "name": "error-modal.component.html",
+                            "repoPath": "code-snapshots/12-http/12-interceptors/src/app/shared/modal/error-modal/error-modal.component.html",
+                            "relativeToSnapshot": "src/app/shared/modal/error-modal/error-modal.component.html",
+                            "extension": ".html",
+                            "sizeBytes": 229,
+                            "kind": "file",
+                            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/shared/modal/error-modal/error-modal.component.html"
+                          },
+                          {
+                            "name": "error-modal.component.ts",
+                            "repoPath": "code-snapshots/12-http/12-interceptors/src/app/shared/modal/error-modal/error-modal.component.ts",
+                            "relativeToSnapshot": "src/app/shared/modal/error-modal/error-modal.component.ts",
+                            "extension": ".ts",
+                            "sizeBytes": 559,
+                            "kind": "file",
+                            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/shared/modal/error-modal/error-modal.component.ts"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "modal.component.css",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/shared/modal/modal.component.css",
+                        "relativeToSnapshot": "src/app/shared/modal/modal.component.css",
+                        "extension": ".css",
+                        "sizeBytes": 522,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/shared/modal/modal.component.css"
+                      },
+                      {
+                        "name": "modal.component.html",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/shared/modal/modal.component.html",
+                        "relativeToSnapshot": "src/app/shared/modal/modal.component.html",
+                        "extension": ".html",
+                        "sizeBytes": 44,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/shared/modal/modal.component.html"
+                      },
+                      {
+                        "name": "modal.component.ts",
+                        "repoPath": "code-snapshots/12-http/12-interceptors/src/app/shared/modal/modal.component.ts",
+                        "relativeToSnapshot": "src/app/shared/modal/modal.component.ts",
+                        "extension": ".ts",
+                        "sizeBytes": 454,
+                        "kind": "file",
+                        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/shared/modal/modal.component.ts"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "error.service.ts",
+                    "repoPath": "code-snapshots/12-http/12-interceptors/src/app/shared/error.service.ts",
+                    "relativeToSnapshot": "src/app/shared/error.service.ts",
+                    "extension": ".ts",
+                    "sizeBytes": 328,
+                    "kind": "file",
+                    "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/shared/error.service.ts"
+                  }
+                ]
+              },
+              {
+                "name": "app.component.css",
+                "repoPath": "code-snapshots/12-http/12-interceptors/src/app/app.component.css",
+                "relativeToSnapshot": "src/app/app.component.css",
+                "extension": ".css",
+                "sizeBytes": 0,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/app.component.css"
+              },
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/12-http/12-interceptors/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 350,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/12-http/12-interceptors/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 703,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/app/app.component.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/12-http/12-interceptors/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 294,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/index.html"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/12-http/12-interceptors/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 943,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/12-http/12-interceptors/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 924,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "backend",
+        "relativePath": "backend",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "data",
+            "relativePath": "backend/data",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "places.json",
+                "repoPath": "code-snapshots/12-http/12-interceptors/backend/data/places.json",
+                "relativeToSnapshot": "backend/data/places.json",
+                "extension": ".json",
+                "sizeBytes": 4224,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/backend/data/places.json"
+              },
+              {
+                "name": "user-places.json",
+                "repoPath": "code-snapshots/12-http/12-interceptors/backend/data/user-places.json",
+                "relativeToSnapshot": "backend/data/user-places.json",
+                "extension": ".json",
+                "sizeBytes": 3,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/backend/data/user-places.json"
+              }
+            ]
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/12-http/12-interceptors/backend/package.json",
+            "relativeToSnapshot": "backend/package.json",
+            "extension": ".json",
+            "sizeBytes": 290,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/backend/package.json"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/12-http/12-interceptors/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2658,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/12-http/12-interceptors/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1035,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/12-http/12-interceptors/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1058,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/12-http/12-interceptors/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/12-http/12-interceptors/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 860,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/12-http/12-interceptors/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/12-http/12-interceptors/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T11:55:20.686Z",
+  "sourceCommitSha": "d16fb4bc2ce79d76b39803114d5560614d682b34",
+  "section": {
+    "id": "11-rxjs",
+    "order": 11,
+    "title": "RxJS & Observables — Flussi Reattivi",
+    "track": "Dati, Form & Routing",
+    "level": "Intermedio",
+    "summary": "Creazione e sottoscrizione di Observable, operatori pipeable (map, filter), gestione cleanup con DestroyRef e ponte bidirezionale tra RxJS e Signals (toObservable / toSignal).",
+    "keyConcepts": [
+      "Observable vs Signal",
+      "Operatori pipeable (map, tap)",
+      "Cleanup sottoscrizioni con DestroyRef",
+      "toObservable() & toSignal()"
+    ],
+    "studyDocSlug": "11-rxjs",
+    "finalSnapshotName": "06-deep-dive",
+    "finalSnapshotPath": "code-snapshots/11-rxjs/06-deep-dive",
+    "finalSnapshotGithubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/tree/main/code-snapshots/11-rxjs/06-deep-dive",
+    "totalSnapshotsInRepo": 6,
+    "attachmentsCount": 1,
+    "attachments": [
+      "starting-project.zip"
+    ],
+    "fileCount": 11,
+    "highlightedFiles": [
+      {
+        "name": "main.ts",
+        "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/main.ts",
+        "relativeToSnapshot": "src/main.ts",
+        "extension": ".ts",
+        "sizeBytes": 194,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/main.ts"
+      },
+      {
+        "name": "app.component.ts",
+        "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/app/app.component.ts",
+        "relativeToSnapshot": "src/app/app.component.ts",
+        "extension": ".ts",
+        "sizeBytes": 2098,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/app/app.component.ts"
+      },
+      {
+        "name": "app.component.html",
+        "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/app/app.component.html",
+        "relativeToSnapshot": "src/app/app.component.html",
+        "extension": ".html",
+        "sizeBytes": 248,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/app/app.component.html"
+      },
+      {
+        "name": "index.html",
+        "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/index.html",
+        "relativeToSnapshot": "src/index.html",
+        "extension": ".html",
+        "sizeBytes": 290,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/index.html"
+      },
+      {
+        "name": "styles.css",
+        "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/styles.css",
+        "relativeToSnapshot": "src/styles.css",
+        "extension": ".css",
+        "sizeBytes": 853,
+        "kind": "file",
+        "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/styles.css"
+      }
+    ],
+    "fileTree": [
+      {
+        "name": "src",
+        "relativePath": "src",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "app",
+            "relativePath": "src/app",
+            "kind": "folder",
+            "children": [
+              {
+                "name": "app.component.html",
+                "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/app/app.component.html",
+                "relativeToSnapshot": "src/app/app.component.html",
+                "extension": ".html",
+                "sizeBytes": 248,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/app/app.component.html"
+              },
+              {
+                "name": "app.component.ts",
+                "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/app/app.component.ts",
+                "relativeToSnapshot": "src/app/app.component.ts",
+                "extension": ".ts",
+                "sizeBytes": 2098,
+                "kind": "file",
+                "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/app/app.component.ts"
+              }
+            ]
+          },
+          {
+            "name": "index.html",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/index.html",
+            "relativeToSnapshot": "src/index.html",
+            "extension": ".html",
+            "sizeBytes": 290,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/index.html"
+          },
+          {
+            "name": "main.ts",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/main.ts",
+            "relativeToSnapshot": "src/main.ts",
+            "extension": ".ts",
+            "sizeBytes": 194,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/main.ts"
+          },
+          {
+            "name": "styles.css",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/src/styles.css",
+            "relativeToSnapshot": "src/styles.css",
+            "extension": ".css",
+            "sizeBytes": 853,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/src/styles.css"
+          }
+        ]
+      },
+      {
+        "name": "Configurazione root",
+        "relativePath": "",
+        "kind": "folder",
+        "children": [
+          {
+            "name": "angular.json",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/angular.json",
+            "relativeToSnapshot": "angular.json",
+            "extension": ".json",
+            "sizeBytes": 2658,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/angular.json"
+          },
+          {
+            "name": "package.json",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/package.json",
+            "relativeToSnapshot": "package.json",
+            "extension": ".json",
+            "sizeBytes": 1035,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/package.json"
+          },
+          {
+            "name": "README.md",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/README.md",
+            "relativeToSnapshot": "README.md",
+            "extension": ".md",
+            "sizeBytes": 1058,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/README.md"
+          },
+          {
+            "name": "tsconfig.app.json",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/tsconfig.app.json",
+            "relativeToSnapshot": "tsconfig.app.json",
+            "extension": ".json",
+            "sizeBytes": 263,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/tsconfig.app.json"
+          },
+          {
+            "name": "tsconfig.json",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/tsconfig.json",
+            "relativeToSnapshot": "tsconfig.json",
+            "extension": ".json",
+            "sizeBytes": 860,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/tsconfig.json"
+          },
+          {
+            "name": "tsconfig.spec.json",
+            "repoPath": "code-snapshots/11-rxjs/06-deep-dive/tsconfig.spec.json",
+            "relativeToSnapshot": "tsconfig.spec.json",
+            "extension": ".json",
+            "sizeBytes": 273,
+            "kind": "file",
+            "githubUrl": "https://github.com/alai-arpas/angular-complete-guide-course-resources/blob/main/code-snapshots/11-rxjs/06-deep-dive/tsconfig.spec.json"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -3,6 +3,10 @@ import {
   extractPosixExtension,
 } from '../../shared/domain/safe-repo-path.policy';
 import {
+  UPSTREAM_REPO_BRANCH,
+  UPSTREAM_REPO_URL,
+} from '../../source-access/domain/remote-source-url.policy';
+import {
   CourseCatalog,
   CourseSection,
   CourseTreeItem,
@@ -19,6 +23,13 @@ interface MutableFolder {
   relativePath: string;
   folders: Map<string, MutableFolder>;
   files: RepoFileEntry[];
+}
+
+function encodeRepoPath(repoPath: string): string {
+  return repoPath
+    .split('/')
+    .map((segment) => encodeURIComponent(segment))
+    .join('/');
 }
 
 export function selectFinalSnapshotName(
@@ -141,7 +152,7 @@ export function pickHighlightedFiles(files: readonly RepoFileEntry[]): RepoFileE
 export function buildCatalogFromTree(
   treeItems: readonly CourseTreeItem[],
   metadataBySection: Readonly<Record<string, SectionDidacticMeta>>,
-  repositoryUrl: string
+  repositoryUrl: string = UPSTREAM_REPO_URL
 ): CourseCatalog {
   const snapshotsBySection = new Map<string, Set<string>>();
   const attachmentsBySection = new Map<string, Set<string>>();
@@ -224,25 +235,28 @@ export function buildCatalogFromTree(
     if (!finalSnapshotName) continue;
 
     const finalSnapshotRel = `code-snapshots/${sectionId}/${finalSnapshotName}`;
+    const finalSnapshotGithubUrl = `${repositoryUrl}/tree/${UPSTREAM_REPO_BRANCH}/${encodeRepoPath(finalSnapshotRel)}`;
     const snapshotBlobs = blobsBySnapshot.get(`${sectionId}/${finalSnapshotName}`) ?? [];
 
     const flatFiles: RepoFileEntry[] = snapshotBlobs.map((blob) => {
       const parts = blob.relativePath.split('/');
       const fileName = parts[parts.length - 1];
+      const repoPath = `${finalSnapshotRel}/${blob.relativePath}`;
       return {
         name: fileName,
-        repoPath: `${finalSnapshotRel}/${blob.relativePath}`,
+        repoPath,
         relativeToSnapshot: blob.relativePath,
         extension: extractPosixExtension(fileName),
         sizeBytes: blob.sizeBytes,
         kind: 'file',
+        githubUrl: `${repositoryUrl}/blob/${UPSTREAM_REPO_BRANCH}/${encodeRepoPath(repoPath)}`,
       };
     });
 
     const fileTree = buildFolderTree(flatFiles);
     totalFilesInFinalSnapshots += flatFiles.length;
 
-    const attachmentsCount = attachmentsBySection.get(sectionId)?.size ?? 0;
+    const attachments = [...(attachmentsBySection.get(sectionId) ?? [])].sort();
     const highlightedFiles = pickHighlightedFiles(flatFiles);
     const fallbackOrder = Number.parseInt(sectionId.slice(0, 2), 10) || 99;
 
@@ -257,8 +271,10 @@ export function buildCatalogFromTree(
       studyDocSlug: meta?.studyDocSlug ?? sectionId,
       finalSnapshotName,
       finalSnapshotPath: finalSnapshotRel,
+      finalSnapshotGithubUrl,
       totalSnapshotsInRepo: snapshotDirs.length,
-      attachmentsCount,
+      attachmentsCount: attachments.length,
+      attachments,
       fileCount: flatFiles.length,
       highlightedFiles,
       fileTree,
