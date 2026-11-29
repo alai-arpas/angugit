@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CourseCatalogFacade } from '../application/course-catalog.facade';
 import { SourceViewerFacade } from '../application/source-viewer.facade';
 import { formatBytes } from '../domain/catalog.model';
+import { hasLiveApp } from '../../live-apps/domain/live-app-registry.model';
 import { FileTreeNodeComponent } from './file-tree-node.component';
 
 @Component({
@@ -187,12 +188,27 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
                     </p>
                   </div>
 
-                  <a
-                    [routerLink]="['/study', section.studyDocSlug]"
-                    class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#C81E45] hover:bg-[#A61838] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81E45]"
-                  >
-                    Apri Scheda di Studio
-                  </a>
+                  <div class="flex flex-wrap sm:flex-col items-stretch gap-2 shrink-0">
+                    @if (supportsLiveApp(section.id)) {
+                      <a
+                        [routerLink]="['/live', section.id]"
+                        class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]"
+                      >
+                        Apri App Live
+                      </a>
+                    }
+                    <a
+                      [routerLink]="['/study', section.studyDocSlug]"
+                      class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81E45]"
+                      [class]="
+                        supportsLiveApp(section.id)
+                          ? 'text-slate-700 bg-white border border-slate-300 hover:bg-slate-50'
+                          : 'text-white bg-[#C81E45] hover:bg-[#A61838]'
+                      "
+                    >
+                      Apri Scheda di Studio
+                    </a>
+                  </div>
                 </div>
 
                 <!-- Key Concepts (Clean unboxed editorial list) -->
@@ -302,5 +318,9 @@ export class CourseExplorerComponent implements OnInit {
 
   formatSize(bytes: number): string {
     return formatBytes(bytes);
+  }
+
+  supportsLiveApp(sectionId: string): boolean {
+    return hasLiveApp(sectionId);
   }
 }

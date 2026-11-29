@@ -43,6 +43,13 @@ import { HttpInspectorPanelComponent } from './inspector/presentation/http-inspe
               Esploratore
             </a>
             <a
+              routerLink="/live"
+              routerLinkActive="text-[#C81E45] border-b-2 border-[#C81E45]"
+              class="py-5 border-b-2 border-transparent hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+            >
+              App Live
+            </a>
+            <a
               routerLink="/diagrams"
               routerLinkActive="text-[#C81E45] border-b-2 border-[#C81E45]"
               class="py-5 border-b-2 border-transparent hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
@@ -90,6 +97,13 @@ import { HttpInspectorPanelComponent } from './inspector/presentation/http-inspe
             class="py-2.5 text-xs font-medium text-slate-600 border-b-2 border-transparent whitespace-nowrap shrink-0"
           >
             Esploratore
+          </a>
+          <a
+            routerLink="/live"
+            routerLinkActive="text-[#C81E45] border-b-2 border-[#C81E45]"
+            class="py-2.5 text-xs font-medium text-slate-600 border-b-2 border-transparent whitespace-nowrap shrink-0"
+          >
+            App Live
           </a>
           <a
             routerLink="/diagrams"
