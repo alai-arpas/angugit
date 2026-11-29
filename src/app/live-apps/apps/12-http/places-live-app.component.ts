@@ -9,8 +9,8 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
-import { LiveIconComponent } from './live-icon.component';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
 import {
   addPlaceOptimistically,
   DEMO_PLACES,
@@ -18,7 +18,7 @@ import {
   HttpInterceptorLogEntry,
   INITIAL_USER_PLACE_IDS,
   removePlaceOptimistically,
-} from '../domain/places-demo.model';
+} from './places-demo.model';
 
 const SNAPSHOT_ROOT = 'code-snapshots/12-http/12-interceptors/src/app';
 

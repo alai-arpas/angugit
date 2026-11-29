@@ -11,14 +11,14 @@ import {
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { filter, interval, map, Observable, Subscription } from 'rxjs';
-import { LiveIconComponent } from './live-icon.component';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
 import {
   appendEmissionLog,
   RxEmissionEntry,
   RxStreamSource,
   transformStreamTick,
-} from '../domain/rxjs-demo.model';
+} from './rxjs-demo.model';
 
 const SNAPSHOT_ROOT = 'code-snapshots/11-rxjs/06-deep-dive/src/app';
 

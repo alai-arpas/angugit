@@ -11,8 +11,8 @@ import {
   signal,
 } from '@angular/core';
 import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
-import { LiveIconComponent } from './live-icon.component';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
 import {
   DI_TASK_STATUS_OPTIONS,
   DiTask,
@@ -23,7 +23,7 @@ import {
   formatTaskStatusLabel,
   INITIAL_DI_TASKS,
   mapOptionValueToTaskStatus,
-} from '../domain/tasks-di.model';
+} from './tasks-di.model';
 
 const LIVE_TASK_STATUS_OPTIONS = new InjectionToken<readonly DiTaskStatusOption[]>(
   'live-task-status-options',

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { NewEasyTaskInput } from '../domain/easytask.model';
+import { NewEasyTaskInput } from './easytask.model';
 
 @Component({
   selector: 'app-easytask-new-task-dialog',

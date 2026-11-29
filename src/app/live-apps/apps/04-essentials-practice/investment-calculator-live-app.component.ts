@@ -12,8 +12,8 @@ import {
   AnnualInvestmentResult,
   calculateInvestmentResults,
   DEFAULT_INVESTMENT_INPUT,
-} from '../domain/investment-calculator.model';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
+} from './investment-calculator.model';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
 
 @Component({
   selector: 'app-investment-calculator-live',

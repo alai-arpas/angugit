@@ -9,7 +9,7 @@ import {
   INITIAL_EASY_TASKS,
   parseStoredEasyTasks,
 } from './easytask.model';
-import { findLiveAppBySectionId, hasLiveApp, LIVE_APPS_REGISTRY } from './live-app-registry.model';
+import { findLiveAppBySectionId, hasLiveApp, LIVE_APPS_REGISTRY } from '../../domain/live-app-registry.model';
 
 test('LIVE_APPS_REGISTRY exposes 02-essentials EasyTask and resolves lookup helpers', () => {
   assert.ok(LIVE_APPS_REGISTRY.length >= 1);

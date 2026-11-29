@@ -6,8 +6,8 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
-import { LiveIconComponent } from './live-icon.component';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
 import { OfferPreviewDeferredComponent } from './offer-preview-deferred.component';
 
 const SNAPSHOT_ROOT = 'code-snapshots/15-lazy-loading/06-deferrable-views-finished/src/app';

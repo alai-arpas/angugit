@@ -9,8 +9,8 @@ import {
   PipeTransform,
   signal,
 } from '@angular/core';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
-import { LiveIconComponent } from './live-icon.component';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
 import {
   formatTemperature,
   INITIAL_CITY_TEMPERATURES,
@@ -18,7 +18,7 @@ import {
   SortDirection,
   sortTemperatures,
   TemperatureUnit,
-} from '../domain/pipes-demo.model';
+} from './pipes-demo.model';
 
 @Pipe({
   name: 'liveTemp',

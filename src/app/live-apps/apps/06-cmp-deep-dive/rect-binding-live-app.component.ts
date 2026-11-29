@@ -8,7 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
 import {
   CHILD_RESET_RECT_SIZE,
   clampRectSize,
@@ -18,7 +18,7 @@ import {
   MAX_RECT_WIDTH,
   MIN_RECT_PX,
   RectSize,
-} from '../domain/rect-binding.model';
+} from './rect-binding.model';
 
 @Component({
   selector: 'app-rect-model-child',

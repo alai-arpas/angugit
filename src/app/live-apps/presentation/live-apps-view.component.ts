@@ -3,25 +3,25 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { SourceViewerFacade } from '../../catalog/application/source-viewer.facade';
-import { EasyTaskLiveStore } from '../application/easytask-live.store';
+import { EasyTaskLiveAppComponent } from '../apps/02-essentials/easytask-live-app.component';
+import { EasyTaskLiveStore } from '../apps/02-essentials/easytask-live.store';
+import { InvestmentCalculatorLiveAppComponent } from '../apps/04-essentials-practice/investment-calculator-live-app.component';
+import { RectBindingLiveAppComponent } from '../apps/06-cmp-deep-dive/rect-binding-live-app.component';
+import { DirectivesLiveAppComponent } from '../apps/07-directives-deep-dive/directives-live-app.component';
+import { PipesLiveAppComponent } from '../apps/08-pipes-deep-dive/pipes-live-app.component';
+import { TasksDiLiveAppComponent } from '../apps/09-services-deep-dive/tasks-di-live-app.component';
+import { ChangeDetectionLiveAppComponent } from '../apps/10-change-detection/change-detection-live-app.component';
+import { RxjsLiveAppComponent } from '../apps/11-rxjs/rxjs-live-app.component';
+import { PlacesLiveAppComponent } from '../apps/12-http/places-live-app.component';
+import { FormsLiveAppComponent } from '../apps/13-forms/forms-live-app.component';
+import { RoutedTasksLiveAppComponent } from '../apps/14-routing/routed-tasks-live-app.component';
+import { DeferLiveAppComponent } from '../apps/15-lazy-loading/defer-live-app.component';
 import {
   findLiveAppBySectionId,
   LIVE_APPS_REGISTRY,
   LiveAppEntry,
   LiveAppTelemetry,
 } from '../domain/live-app-registry.model';
-import { ChangeDetectionLiveAppComponent } from './change-detection-live-app.component';
-import { DeferLiveAppComponent } from './defer-live-app.component';
-import { DirectivesLiveAppComponent } from './directives-live-app.component';
-import { EasyTaskLiveAppComponent } from './easytask-live-app.component';
-import { FormsLiveAppComponent } from './forms-live-app.component';
-import { InvestmentCalculatorLiveAppComponent } from './investment-calculator-live-app.component';
-import { PipesLiveAppComponent } from './pipes-live-app.component';
-import { PlacesLiveAppComponent } from './places-live-app.component';
-import { RectBindingLiveAppComponent } from './rect-binding-live-app.component';
-import { RoutedTasksLiveAppComponent } from './routed-tasks-live-app.component';
-import { RxjsLiveAppComponent } from './rxjs-live-app.component';
-import { TasksDiLiveAppComponent } from './tasks-di-live-app.component';
 
 @Component({
   selector: 'app-live-apps-view',

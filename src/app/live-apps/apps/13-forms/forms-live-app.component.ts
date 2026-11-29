@@ -16,7 +16,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { delay, Observable, of } from 'rxjs';
-import { LiveIconComponent } from './live-icon.component';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
 import {
   ACQUISITION_SOURCES,
   checkEmailAvailable,
@@ -24,8 +24,8 @@ import {
   checkMustContainQuestionMark,
   RESERVED_DEMO_EMAIL,
   SignupRole,
-} from '../domain/forms-demo.model';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
+} from './forms-demo.model';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
 
 function equalValuesValidator(controlName1: string, controlName2: string) {
   return (control: AbstractControl): ValidationErrors | null => {

@@ -1,12 +1,12 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';
 import { finalize, map, take, timer } from 'rxjs';
-import { LiveIconComponent } from './live-icon.component';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
 import {
   computeOfferProgressPercent,
   computeOfferRemainingSeconds,
   OFFER_DURATION_SECONDS,
-} from '../domain/defer-demo.model';
+} from './defer-demo.model';
 
 @Component({
   selector: 'app-offer-preview-deferred',

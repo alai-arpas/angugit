@@ -17,8 +17,8 @@ import {
   authenticateDemoUser,
   DEMO_LEARNING_LINKS,
   DemoPermission,
-} from '../domain/directives-demo.model';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
+} from './directives-demo.model';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
 
 @Injectable()
 class DirectivesLiveState {

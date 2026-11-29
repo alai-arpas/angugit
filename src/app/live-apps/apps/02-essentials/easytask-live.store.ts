@@ -11,7 +11,7 @@ import {
   INITIAL_EASY_TASKS,
   NewEasyTaskInput,
   parseStoredEasyTasks,
-} from '../domain/easytask.model';
+} from './easytask.model';
 
 export interface EasyTaskLiveEvent {
   readonly pattern: string;

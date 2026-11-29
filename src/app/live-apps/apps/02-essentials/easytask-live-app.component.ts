@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { EasyTaskLiveStore } from '../application/easytask-live.store';
-import { NewEasyTaskInput } from '../domain/easytask.model';
+import { EasyTaskLiveStore } from './easytask-live.store';
+import { NewEasyTaskInput } from './easytask.model';
 import { EasyTaskCardComponent } from './easytask-card.component';
 import { EasyTaskNewTaskDialogComponent } from './easytask-new-task-dialog.component';
 

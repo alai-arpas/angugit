@@ -10,7 +10,7 @@
     "start": "node dist/server/main.js",
     "sync:catalog": "tsx server/catalog/infrastructure/sync-catalog-json.cli.ts",
     "lint": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p server/tsconfig.server.json",
-    "test": "tsx --test \"src/app/**/domain/**/*.test.ts\" \"server/**/*.test.ts\""
+    "test": "tsx --test \"src/app/**/domain/**/*.test.ts\" \"src/app/live-apps/apps/**/*.test.ts\" \"server/**/*.test.ts\""
   },
   "dependencies": {
     "@angular/animations": "^19.2.0",

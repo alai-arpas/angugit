@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LiveIconComponent } from './live-icon.component';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
 import {
   applyCdCycle,
   CdNodeCounts,
@@ -17,8 +17,8 @@ import {
   ChangeDetectionMode,
   INITIAL_CD_COUNTS,
   sumCdChecks,
-} from '../domain/change-detection-demo.model';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
+} from './change-detection-demo.model';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
 
 const SNAPSHOT_ROOT = 'code-snapshots/10-change-detection/08-zoneless/src/app';
 

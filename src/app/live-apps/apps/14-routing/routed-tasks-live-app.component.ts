@@ -9,8 +9,8 @@ import {
   signal,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LiveAppTelemetry } from '../domain/live-app-registry.model';
-import { LiveIconComponent } from './live-icon.component';
+import { LiveAppTelemetry } from '../../domain/live-app-registry.model';
+import { LiveIconComponent } from '../../presentation/live-icon.component';
 import {
   buildRoutedPath,
   INITIAL_ROUTED_TASKS,
@@ -20,7 +20,7 @@ import {
   resolveSortedUserTasks,
   shouldBlockNavigationWithGuard,
   SimulatedRouteState,
-} from '../domain/routed-tasks.model';
+} from './routed-tasks.model';
 
 const SNAPSHOT_ROOT = 'code-snapshots/14-routing/17-fixes/src/app';
 
