@@ -12,7 +12,7 @@ import {
 import { findLiveAppBySectionId, hasLiveApp, LIVE_APPS_REGISTRY } from './live-app-registry.model';
 
 test('LIVE_APPS_REGISTRY exposes 02-essentials EasyTask and resolves lookup helpers', () => {
-  assert.equal(LIVE_APPS_REGISTRY.length, 1);
+  assert.ok(LIVE_APPS_REGISTRY.length >= 1);
   assert.equal(hasLiveApp('02-essentials'), true);
   assert.equal(hasLiveApp('99-unknown'), false);
 

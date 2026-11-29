@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { SourceViewerFacade } from '../../catalog/application/source-viewer.facade';
 import { EasyTaskLiveStore } from '../application/easytask-live.store';
@@ -8,27 +8,53 @@ import {
   findLiveAppBySectionId,
   LIVE_APPS_REGISTRY,
   LiveAppEntry,
+  LiveAppTelemetry,
 } from '../domain/live-app-registry.model';
+import { ChangeDetectionLiveAppComponent } from './change-detection-live-app.component';
+import { DeferLiveAppComponent } from './defer-live-app.component';
+import { DirectivesLiveAppComponent } from './directives-live-app.component';
 import { EasyTaskLiveAppComponent } from './easytask-live-app.component';
+import { FormsLiveAppComponent } from './forms-live-app.component';
+import { InvestmentCalculatorLiveAppComponent } from './investment-calculator-live-app.component';
+import { PipesLiveAppComponent } from './pipes-live-app.component';
+import { PlacesLiveAppComponent } from './places-live-app.component';
+import { RectBindingLiveAppComponent } from './rect-binding-live-app.component';
+import { RoutedTasksLiveAppComponent } from './routed-tasks-live-app.component';
+import { RxjsLiveAppComponent } from './rxjs-live-app.component';
+import { TasksDiLiveAppComponent } from './tasks-di-live-app.component';
 
 @Component({
   selector: 'app-live-apps-view',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, EasyTaskLiveAppComponent],
+  imports: [
+    RouterLink,
+    EasyTaskLiveAppComponent,
+    InvestmentCalculatorLiveAppComponent,
+    RectBindingLiveAppComponent,
+    DirectivesLiveAppComponent,
+    PipesLiveAppComponent,
+    TasksDiLiveAppComponent,
+    ChangeDetectionLiveAppComponent,
+    RxjsLiveAppComponent,
+    PlacesLiveAppComponent,
+    FormsLiveAppComponent,
+    RoutedTasksLiveAppComponent,
+    DeferLiveAppComponent,
+  ],
   template: `
     <section aria-labelledby="live-apps-heading" class="space-y-6">
       <!-- Editorial Page Header -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div class="max-w-2xl">
           <p class="text-xs font-medium text-[#C81E45] tracking-wide">
-            Sandbox Interattiva · Sezione {{ activeApp().sectionId }}
+            Sandbox Interattiva · {{ apps.length }} App Live del Corso
           </p>
           <h1
             id="live-apps-heading"
             class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
-            App Live del Corso: {{ activeApp().appName }}
+            App Live: {{ activeApp().appName }}
           </h1>
           <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
             {{ activeApp().description }}
@@ -39,9 +65,32 @@ import { EasyTaskLiveAppComponent } from './easytask-live-app.component';
           <span>{{ activeApp().sectionId }}</span>
           <span aria-hidden="true">·</span>
           <span>Snapshot {{ activeApp().snapshotName }}</span>
-          <span aria-hidden="true">·</span>
-          <span>{{ easyTaskStore.totalTasksCount() }} task in localStorage</span>
         </div>
+      </div>
+
+      <!-- Course Live App Selector Tabs -->
+      <div
+        role="tablist"
+        aria-label="Seleziona applicazione live del corso"
+        class="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100 rounded-xl"
+      >
+        @for (app of apps; track app.sectionId) {
+          @let active = activeApp().sectionId === app.sectionId;
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="active"
+            (click)="selectApp(app.sectionId)"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4338CA]"
+            [class]="
+              active
+                ? 'bg-white text-[#C81E45] shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            "
+          >
+            {{ app.shortLabel }}
+          </button>
+        }
       </div>
 
       <!-- Two-Zone Educational Sandbox Layout (8-col Live App Stage + 4-col Inspector Deck) -->
@@ -61,7 +110,7 @@ import { EasyTaskLiveAppComponent } from './easytask-live-app.component';
             <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                (click)="easyTaskStore.resetDemo()"
+                (click)="resetActiveApp()"
                 class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
               >
                 Ripristina dati iniziali
@@ -80,6 +129,72 @@ import { EasyTaskLiveAppComponent } from './easytask-live-app.component';
             @case ('02-essentials') {
               <app-easytask-live />
             }
+            @case ('04-essentials-practice') {
+              <app-investment-calculator-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('06-cmp-deep-dive') {
+              <app-rect-binding-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('07-directives-deep-dive') {
+              <app-directives-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('08-pipes-deep-dive') {
+              <app-pipes-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('09-services-deep-dive') {
+              <app-tasks-di-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('10-change-detection') {
+              <app-change-detection-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('11-rxjs') {
+              <app-rxjs-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('12-http') {
+              <app-places-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('13-forms') {
+              <app-forms-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('14-routing') {
+              <app-routed-tasks-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
+            @case ('15-lazy-loading') {
+              <app-defer-live
+                [resetTick]="resetTick()"
+                (telemetryChanged)="onTelemetry($event)"
+              />
+            }
           }
         </div>
 
@@ -94,14 +209,14 @@ import { EasyTaskLiveAppComponent } from './easytask-live-app.component';
               Ultima interazione Angular osservata
             </p>
             <h2 class="mt-1.5 font-display text-lg font-bold text-slate-900">
-              {{ easyTaskStore.lastEvent().pattern }}
+              {{ activeTelemetry().pattern }}
             </h2>
             <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
-              {{ easyTaskStore.lastEvent().detail }}
+              {{ activeTelemetry().detail }}
             </p>
             <button
               type="button"
-              (click)="openSource(easyTaskStore.lastEvent().sourcePath)"
+              (click)="openSource(activeTelemetry().sourcePath)"
               class="mt-3 inline-flex items-center text-xs font-semibold text-[#4338CA] hover:text-[#C81E45] transition-colors cursor-pointer"
             >
               Apri il file corrispondente nel Drawer →
@@ -114,25 +229,21 @@ import { EasyTaskLiveAppComponent } from './easytask-live-app.component';
               Stato Live dell’Applicazione
             </h3>
             <dl class="grid grid-cols-2 gap-3 text-sm">
-              <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-lg px-3 py-2.5">
-                <dt class="text-[11px] text-slate-500">Utente selezionato</dt>
-                <dd class="mt-0.5 font-semibold text-slate-900 truncate">
-                  {{ easyTaskStore.selectedUser()?.name ?? 'Nessuno' }}
-                </dd>
-              </div>
-              <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-lg px-3 py-2.5">
-                <dt class="text-[11px] text-slate-500">Task salvati</dt>
-                <dd class="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
-                  {{ easyTaskStore.totalTasksCount() }} totali
-                </dd>
-              </div>
+              @for (stat of activeTelemetry().stats; track stat.label) {
+                <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-lg px-3 py-2.5">
+                  <dt class="text-[11px] text-slate-500">{{ stat.label }}</dt>
+                  <dd class="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums truncate">
+                    {{ stat.value }}
+                  </dd>
+                </div>
+              }
             </dl>
           </div>
 
           <!-- Real Course Source Files -->
           <div class="pb-5 border-b border-slate-200">
             <h3 class="text-xs font-semibold text-slate-500 tracking-wide mb-2.5">
-              File Reali in 02-essentials/36-localstorage
+              File Reali in {{ activeApp().sectionId }}/{{ activeApp().snapshotName }}
             </h3>
             <div class="space-y-2">
               @for (link of activeApp().sourceLinks; track link.repoPath) {
@@ -173,8 +284,13 @@ import { EasyTaskLiveAppComponent } from './easytask-live-app.component';
 })
 export class LiveAppsViewComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly sourceViewer = inject(SourceViewerFacade);
   readonly easyTaskStore = inject(EasyTaskLiveStore);
+
+  readonly apps = LIVE_APPS_REGISTRY;
+  readonly resetTick = signal<number>(0);
+  private readonly customTelemetry = signal<LiveAppTelemetry | null>(null);
 
   private readonly routeSectionId = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('sectionId'))),
@@ -186,7 +302,60 @@ export class LiveAppsViewComponent {
     return findLiveAppBySectionId(requested) ?? LIVE_APPS_REGISTRY[0];
   });
 
+  readonly activeTelemetry = computed<LiveAppTelemetry>(() => {
+    if (this.activeApp().sectionId === '02-essentials') {
+      const evt = this.easyTaskStore.lastEvent();
+      return {
+        pattern: evt.pattern,
+        detail: evt.detail,
+        sourcePath: evt.sourcePath,
+        stats: [
+          {
+            label: 'Utente selezionato',
+            value: this.easyTaskStore.selectedUser()?.name ?? 'Nessuno',
+          },
+          {
+            label: 'Task salvati',
+            value: `${this.easyTaskStore.totalTasksCount()} totali`,
+          },
+        ],
+      };
+    }
+
+    const latest = this.customTelemetry();
+    if (latest) return latest;
+
+    const app = this.activeApp();
+    return {
+      pattern: `${app.appName} pronta`,
+      detail: app.subtitle,
+      sourcePath: app.sourceLinks[0]?.repoPath ?? '',
+      stats: [
+        { label: 'Sezione', value: app.sectionId },
+        { label: 'Snapshot', value: app.snapshotName },
+      ],
+    };
+  });
+
+  selectApp(sectionId: string): void {
+    this.customTelemetry.set(null);
+    void this.router.navigate(['/live', sectionId]);
+  }
+
+  onTelemetry(telemetry: LiveAppTelemetry): void {
+    this.customTelemetry.set(telemetry);
+  }
+
+  resetActiveApp(): void {
+    if (this.activeApp().sectionId === '02-essentials') {
+      this.easyTaskStore.resetDemo();
+    } else {
+      this.resetTick.update((n) => n + 1);
+    }
+  }
+
   openSource(repoPath: string): void {
+    if (!repoPath) return;
     this.sourceViewer.openFile(repoPath);
   }
 }
