@@ -3,7 +3,10 @@ import { RouterLink } from '@angular/router';
 import { CourseCatalogFacade } from '../application/course-catalog.facade';
 import { SourceViewerFacade } from '../application/source-viewer.facade';
 import { formatBytes } from '../domain/catalog.model';
-import { hasLiveApp } from '../../live-apps/domain/live-app-registry.model';
+import {
+  findLiveAppBySectionId,
+  LiveAppEntry,
+} from '../../live-apps/domain/live-app-registry.model';
 import { FileTreeNodeComponent } from './file-tree-node.component';
 
 @Component({
@@ -127,17 +130,16 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
               <ul class="divide-y divide-slate-100 max-h-[680px] overflow-y-auto">
                 @for (section of catalogFacade.filteredSections(); track section.id) {
                   @let isSelected = catalogFacade.selectedSection()?.id === section.id;
-                  <li>
+                  @let liveApp = getLiveApp(section.id);
+                  <li
+                    class="transition-colors"
+                    [class]="isSelected ? 'bg-[#EEF2FF]/70' : 'bg-white hover:bg-slate-50'"
+                  >
                     <button
                       type="button"
                       (click)="catalogFacade.selectSection(section.id)"
                       [attr.aria-current]="isSelected ? 'true' : null"
-                      class="w-full text-left px-4 py-3.5 transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#4338CA]"
-                      [class]="
-                        isSelected
-                          ? 'bg-[#EEF2FF]/70'
-                          : 'bg-white hover:bg-slate-50'
-                      "
+                      class="w-full text-left px-4 pt-3.5 pb-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#4338CA]"
                     >
                       <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
                         <span class="font-mono tabular-nums font-medium text-[#C81E45]">
@@ -156,6 +158,27 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
                         {{ section.finalSnapshotName }}
                       </p>
                     </button>
+
+                    <!-- Section Live App Indicator & Index-Only Launcher -->
+                    <div class="px-4 pb-3 flex items-center justify-between gap-2 text-xs">
+                      @if (liveApp) {
+                        <span class="inline-flex items-center gap-1.5 font-medium text-emerald-700 min-w-0">
+                          <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                          <span class="truncate">App Live: {{ liveApp.appName }}</span>
+                        </span>
+                        <a
+                          [routerLink]="['/live', section.id]"
+                          class="font-semibold text-[#4338CA] hover:text-[#C81E45] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#4338CA]"
+                        >
+                          Apri App →
+                        </a>
+                      } @else {
+                        <span class="inline-flex items-center gap-1.5 text-slate-400">
+                          <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
+                          <span>Nessuna app live</span>
+                        </span>
+                      }
+                    </div>
                   </li>
                 }
               </ul>
@@ -175,6 +198,14 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
                       <span>{{ section.track }}</span>
                       <span aria-hidden="true">·</span>
                       <span>Livello {{ section.level }}</span>
+                      <span aria-hidden="true">·</span>
+                      @if (getLiveApp(section.id); as sectionApp) {
+                        <span class="font-medium text-emerald-700">
+                          Contiene App Live ({{ sectionApp.appName }})
+                        </span>
+                      } @else {
+                        <span class="text-slate-400">Nessuna app live</span>
+                      }
                       @if (section.attachmentsCount > 0) {
                         <span aria-hidden="true">·</span>
                         <span class="font-mono tabular-nums">{{ section.attachmentsCount }} allegati in attachments/</span>
@@ -189,22 +220,9 @@ import { FileTreeNodeComponent } from './file-tree-node.component';
                   </div>
 
                   <div class="flex flex-wrap sm:flex-col items-stretch gap-2 shrink-0">
-                    @if (supportsLiveApp(section.id)) {
-                      <a
-                        [routerLink]="['/live', section.id]"
-                        class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#4338CA] hover:bg-[#3730A3] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]"
-                      >
-                        Apri App Live
-                      </a>
-                    }
                     <a
                       [routerLink]="['/study', section.studyDocSlug]"
-                      class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81E45]"
-                      [class]="
-                        supportsLiveApp(section.id)
-                          ? 'text-slate-700 bg-white border border-slate-300 hover:bg-slate-50'
-                          : 'text-white bg-[#C81E45] hover:bg-[#A61838]'
-                      "
+                      class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#C81E45] hover:bg-[#A61838] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81E45]"
                     >
                       Apri Scheda di Studio
                     </a>
@@ -320,7 +338,7 @@ export class CourseExplorerComponent implements OnInit {
     return formatBytes(bytes);
   }
 
-  supportsLiveApp(sectionId: string): boolean {
-    return hasLiveApp(sectionId);
+  getLiveApp(sectionId: string): LiveAppEntry | null {
+    return findLiveAppBySectionId(sectionId);
   }
 }

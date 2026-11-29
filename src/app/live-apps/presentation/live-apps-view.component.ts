@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { SourceViewerFacade } from '../../catalog/application/source-viewer.facade';
 import { EasyTaskLiveAppComponent } from '../apps/02-essentials/easytask-live-app.component';
@@ -44,11 +44,25 @@ import {
   ],
   template: `
     <section aria-labelledby="live-apps-heading" class="space-y-6">
+      <!-- Back to Section Index -->
+      <div class="flex items-center justify-between gap-3">
+        <a
+          routerLink="/explorer"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-[#C81E45] transition-colors"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Torna all’indice delle sezioni</span>
+        </a>
+        <span class="text-xs font-mono text-slate-500">
+          Sezione {{ activeApp().sectionId }} · Snapshot {{ activeApp().snapshotName }}
+        </span>
+      </div>
+
       <!-- Editorial Page Header -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200">
         <div class="max-w-2xl">
           <p class="text-xs font-medium text-[#C81E45] tracking-wide">
-            Sandbox Interattiva · {{ apps.length }} App Live del Corso
+            Sandbox Interattiva · {{ activeApp().sectionId }}
           </p>
           <h1
             id="live-apps-heading"
@@ -60,37 +74,6 @@ import {
             {{ activeApp().description }}
           </p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-slate-500 shrink-0">
-          <span>{{ activeApp().sectionId }}</span>
-          <span aria-hidden="true">·</span>
-          <span>Snapshot {{ activeApp().snapshotName }}</span>
-        </div>
-      </div>
-
-      <!-- Course Live App Selector Tabs -->
-      <div
-        role="tablist"
-        aria-label="Seleziona applicazione live del corso"
-        class="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100 rounded-xl"
-      >
-        @for (app of apps; track app.sectionId) {
-          @let active = activeApp().sectionId === app.sectionId;
-          <button
-            type="button"
-            role="tab"
-            [attr.aria-selected]="active"
-            (click)="selectApp(app.sectionId)"
-            class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4338CA]"
-            [class]="
-              active
-                ? 'bg-white text-[#C81E45] shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            "
-          >
-            {{ app.shortLabel }}
-          </button>
-        }
       </div>
 
       <!-- Two-Zone Educational Sandbox Layout (8-col Live App Stage + 4-col Inspector Deck) -->
@@ -284,11 +267,9 @@ import {
 })
 export class LiveAppsViewComponent {
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
   private readonly sourceViewer = inject(SourceViewerFacade);
   readonly easyTaskStore = inject(EasyTaskLiveStore);
 
-  readonly apps = LIVE_APPS_REGISTRY;
   readonly resetTick = signal<number>(0);
   private readonly customTelemetry = signal<LiveAppTelemetry | null>(null);
 
@@ -336,11 +317,6 @@ export class LiveAppsViewComponent {
       ],
     };
   });
-
-  selectApp(sectionId: string): void {
-    this.customTelemetry.set(null);
-    void this.router.navigate(['/live', sectionId]);
-  }
 
   onTelemetry(telemetry: LiveAppTelemetry): void {
     this.customTelemetry.set(telemetry);

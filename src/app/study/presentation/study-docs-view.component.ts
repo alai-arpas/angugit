@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { SourceViewerFacade } from '../../catalog/application/source-viewer.facade';
+import { hasLiveApp } from '../../live-apps/domain/live-app-registry.model';
 import { StudyDocsFacade } from '../application/study-docs.facade';
 
 @Component({
   selector: 'app-study-docs-view',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink],
   template: `
     <section aria-labelledby="study-heading" class="space-y-6">
       <!-- Editorial Header -->
@@ -89,20 +91,31 @@ import { StudyDocsFacade } from '../application/study-docs.facade';
                 <ul class="mt-1 space-y-0.5">
                   @for (doc of facade.sectionDocs(); track doc.slug) {
                     @let active = facade.activeDoc()?.slug === doc.slug;
-                    <li>
-                      <button
-                        type="button"
-                        (click)="openDoc(doc.slug)"
-                        [attr.aria-current]="active ? 'page' : null"
-                        class="w-full text-left px-2.5 py-2 rounded-lg text-xs sm:text-[13px] transition-colors"
-                        [class.bg-[#EEF2FF]]="active"
-                        [class.text-[#4338CA]]="active"
-                        [class.font-semibold]="active"
-                        [class.text-slate-700]="!active"
-                        [class.hover:bg-slate-50]="!active"
-                      >
-                        {{ doc.title }}
-                      </button>
+                    @let withApp = sectionHasLiveApp(doc.slug);
+                    <li
+                      class="rounded-lg transition-colors"
+                      [class]="active ? 'bg-[#EEF2FF]' : 'hover:bg-slate-50'"
+                    >
+                      <div class="flex items-center justify-between gap-2 px-2.5 py-2">
+                        <button
+                          type="button"
+                          (click)="openDoc(doc.slug)"
+                          [attr.aria-current]="active ? 'page' : null"
+                          class="flex-1 min-w-0 text-left text-xs sm:text-[13px] cursor-pointer"
+                          [class]="active ? 'text-[#4338CA] font-semibold' : 'text-slate-700'"
+                        >
+                          {{ doc.title }}
+                        </button>
+                        @if (withApp) {
+                          <a
+                            [routerLink]="['/live', doc.slug]"
+                            title="Apri applicazione live"
+                            class="text-[11px] font-semibold text-emerald-700 hover:text-[#C81E45] whitespace-nowrap shrink-0"
+                          >
+                            App →
+                          </a>
+                        }
+                      </div>
                     </li>
                   }
                 </ul>
@@ -177,6 +190,10 @@ export class StudyDocsViewComponent {
 
   openRawMarkdown(repoPath: string): void {
     this.sourceViewer.openFile(repoPath);
+  }
+
+  sectionHasLiveApp(slug: string): boolean {
+    return hasLiveApp(slug);
   }
 
   onProseClick(event: MouseEvent): void {
